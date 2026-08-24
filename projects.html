@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Sushant Behal</title>
+  <meta name="description" content="Featured technical projects and case studies by Sushant Behal.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-white dark:bg-[#0a0a0a] text-zinc-900 dark:text-zinc-100 antialiased transition-colors">
+  
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-md z-50">
+    <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="font-semibold text-lg">Sushant</a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-zinc-600 dark:text-zinc-400">
+        <a href="about.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">about</a>
+        <a href="projects.html" class="text-zinc-900 dark:text-zinc-100 font-medium">projects</a>
+        <a href="experience.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">experience</a>
+        <a href="skills.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">skills</a>
+        <a href="contact.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">contact</a>
+        <button id="theme-toggle" class="relative w-14 h-7 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors" title="Toggle theme">
+          <span class="absolute left-1 top-1 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-7 flex items-center justify-center">
+            <svg class="w-3 h-3 text-zinc-600 dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+            <svg class="w-3 h-3 text-zinc-400 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+          </span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 md:hidden">
+        <button id="theme-toggle-mobile" class="relative w-12 h-6 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors">
+          <span class="absolute left-0.5 top-0.5 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-6"></span>
+        </button>
+        <button id="mobile-menu-btn" class="text-zinc-600 dark:text-zinc-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#0a0a0a] border-t border-zinc-200 dark:border-zinc-800">
+      <div class="px-6 py-4 space-y-3 text-sm">
+        <a href="about.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">about</a>
+        <a href="projects.html" class="block text-zinc-900 dark:text-zinc-100 font-medium">projects</a>
+        <a href="experience.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">experience</a>
+        <a href="skills.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">skills</a>
+        <a href="contact.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <p class="text-zinc-500 mb-4 text-sm tracking-wider uppercase font-medium">Projects</p>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+        Featured Work
+      </h1>
+      <p class="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl">
+        Detailed case studies of technical problems I've solved. Each project represents real production 
+        code handling real money and real patients.
+      </p>
+    </div>
+  </section>
+
+  <!-- Project 1: Ruby Gem -->
+  <section id="gem" class="py-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-zinc-100 dark:bg-zinc-800/50 p-8 md:p-12">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full font-medium">Architecture</span>
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Ruby</span>
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">API Design</span>
+          </div>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Payment API Client Gem</h2>
+          <p class="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl">
+            A Ruby gem architecture enabling 10+ payment API endpoints with inherited HTTP execution, 
+            distributed tracing, and PII-safe logging.
+          </p>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-8 md:p-12 space-y-6">
+          <div>
+            <h3 class="font-medium mb-2">Problem</h3>
+            <p class="text-zinc-500 text-sm">
+              Payment microservices needed similar HTTP handling, authentication, and logging across 10+ endpoints.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-medium mb-2">Solution</h3>
+            <p class="text-zinc-500 text-sm">
+              Template Method pattern with inherited HTTP execution, OAuth2 auth, 13-field PII masking, and OpenTelemetry tracing.
+            </p>
+          </div>
+
+          <div class="flex gap-8 text-sm">
+            <div>
+              <p class="text-2xl font-semibold">10+</p>
+              <p class="text-zinc-500">Endpoints</p>
+            </div>
+            <div>
+              <p class="text-2xl font-semibold">13</p>
+              <p class="text-zinc-500">PII Fields</p>
+            </div>
+            <div>
+              <p class="text-2xl font-semibold">6+</p>
+              <p class="text-zinc-500">Reviews</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-zinc-500">Ruby, OAuth2, OpenTelemetry, RSpec</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project 2: Bug Fix -->
+  <section id="bug" class="py-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-zinc-100 dark:bg-zinc-800/50 p-8 md:p-12">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full font-medium">Bug Investigation</span>
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Java</span>
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Hibernate</span>
+          </div>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">$934 Payment Misallocation Fix</h2>
+          <p class="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl">
+            Diagnosed and fixed a production payment misallocation caused by Hibernate's 
+            non-deterministic HashSet iteration.
+          </p>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-8 md:p-12 space-y-6">
+          <div>
+            <h3 class="font-medium mb-2">Problem</h3>
+            <p class="text-zinc-500 text-sm">
+              $934 payment adjustment landing on wrong installment. Intermittent, couldn't reproduce in QA.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-medium mb-2">Root Cause</h3>
+            <p class="text-zinc-500 text-sm">
+              Hibernate Set uses HashSet by default. Iteration order is non-deterministic and changes between JVM runs.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-medium mb-2">Solution</h3>
+            <p class="text-zinc-500 text-sm">
+              Deterministic Comparator sorting by due date, creation timestamp, then ID. 271-line test suite covering edge cases.
+            </p>
+          </div>
+
+          <div class="flex gap-8 text-sm">
+            <div>
+              <p class="text-2xl font-semibold">$934</p>
+              <p class="text-zinc-500">Fixed</p>
+            </div>
+            <div>
+              <p class="text-2xl font-semibold">271</p>
+              <p class="text-zinc-500">Test Lines</p>
+            </div>
+            <div>
+              <p class="text-2xl font-semibold">0</p>
+              <p class="text-zinc-500">Regressions</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-zinc-500">Java, Hibernate, JUnit</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project 3: EHR Integration -->
+  <section id="ehr" class="py-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-zinc-100 dark:bg-zinc-800/50 p-8 md:p-12">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full font-medium">Integration</span>
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Ruby/Rails</span>
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Healthcare</span>
+          </div>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">EHR Integration Microservice</h2>
+          <p class="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl">
+            Primary developer on a Rails microservice integrating with Epic EHR systems for 
+            card-present EMV transactions and pharmacy payments.
+          </p>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-8 md:p-12 space-y-6">
+          <div>
+            <h3 class="font-medium mb-2">Overview</h3>
+            <p class="text-zinc-500 text-sm">
+              Rails microservice bridging Epic EHR with payment gateway for point-of-care transactions at registration desks, pharmacy counters, and bedside tablets.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-medium mb-2">Key Features</h3>
+            <p class="text-zinc-500 text-sm">
+              Card-present EMV transactions, HSA/FSA split payments, pharmacy payment flows, Epic-compliant XML responses.
+            </p>
+          </div>
+
+          <div class="flex gap-8 text-sm">
+            <div>
+              <p class="text-2xl font-semibold">11K+</p>
+              <p class="text-zinc-500">Lines</p>
+            </div>
+            <div>
+              <p class="text-2xl font-semibold">534</p>
+              <p class="text-zinc-500">EMV Model</p>
+            </div>
+            <div>
+              <p class="text-2xl font-semibold">100%</p>
+              <p class="text-zinc-500">Coverage</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-zinc-500">Rails 7, Ruby, RSpec, Epic EHR</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- More Projects -->
+  <section class="py-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-xs font-medium tracking-[0.2em] uppercase text-zinc-500 mb-8">MORE PROJECTS</h2>
+      
+      <div class="space-y-8">
+        <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="flex justify-between items-baseline mb-3">
+            <h3 class="font-medium">Progressive Rate Limiter</h3>
+            <span class="text-sm text-zinc-500">Ruby/Redis</span>
+          </div>
+          <p class="text-sm text-zinc-500 leading-relaxed">
+            Redis-backed rate limiter using atomic sliding-window operations (MULTI/INCR/EXPIRE). 
+            Features escalating block durations from 15 minutes to 24 hours and fail-open error handling 
+            to prevent Redis outages from blocking legitimate users. Replaced 50+ lines of duplicated 
+            controller code across multiple endpoints.
+          </p>
+        </div>
+
+        <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="flex justify-between items-baseline mb-3">
+            <h3 class="font-medium">Transaction Search Rewrite</h3>
+            <span class="text-sm text-zinc-500">Java</span>
+          </div>
+          <p class="text-sm text-zinc-500 leading-relaxed">
+            Rewrote monolithic subquery search into a dual-path architecture using Hibernate Criteria API 
+            and Restrictions.or(). The new implementation discovered previously invisible "ghost payer" 
+            records that were orphaned by a data migration. Includes a 350-line DAO integration test suite 
+            with TestContainers MySQL.
+          </p>
+        </div>
+
+        <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="flex justify-between items-baseline mb-3">
+            <h3 class="font-medium">NACHA Bank Validation</h3>
+            <span class="text-sm text-zinc-500">Ruby</span>
+          </div>
+          <p class="text-sm text-zinc-500 leading-relaxed">
+            4-class module for validating bank routing numbers via NACHA's API. Implements OAuth2 
+            client_credentials flow, retry-safe Net::HTTP transport with exponential backoff, and 
+            auto-approve-on-timeout failsafe for graceful degradation. Refined across 6+ code review 
+            cycles with 700+ lines of RSpec coverage.
+          </p>
+        </div>
+
+        <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="flex justify-between items-baseline mb-3">
+            <h3 class="font-medium">Digital Wallet Integration</h3>
+            <span class="text-sm text-zinc-500">GraphQL</span>
+          </div>
+          <p class="text-sm text-zinc-500 leading-relaxed">
+            End-to-end Apple Pay and Google Pay implementation via GraphQL mutations with custom 
+            input/output types. Integrated with Adyen payment gateway including OFFER_CLOSED webhook 
+            handling for stalled 3DS authentication flows. Handles tokenization, merchant validation, 
+            and payment sheet callbacks.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6">Want to work together?</h2>
+      <p class="text-zinc-600 dark:text-zinc-400 mb-8">
+        I'm always interested in discussing complex backend challenges or payment system architecture.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="contact.html" class="border border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 px-8 py-4 rounded-lg font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 transition">
+          Get In Touch
+        </a>
+        <a href="experience.html" class="border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 px-8 py-4 rounded-lg font-medium hover:border-zinc-500 transition">
+          View Experience
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="py-12 px-6 border-t border-zinc-200 dark:border-zinc-800"></footer>
+
+  <script src="components.js"></script>
+</body>
+</html>

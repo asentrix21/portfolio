@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Sushant Behal</title>
+  <meta name="description" content="Learn about Sushant Behal - Senior Software Engineer specializing in healthcare payments and backend systems.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .link-underline { text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body class="bg-white dark:bg-[#0a0a0a] text-zinc-900 dark:text-zinc-100 antialiased transition-colors">
+  
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-md z-50">
+    <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="font-semibold text-lg">Sushant</a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-zinc-600 dark:text-zinc-400">
+        <a href="about.html" class="text-zinc-900 dark:text-zinc-100 font-medium">about</a>
+        <a href="projects.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">projects</a>
+        <a href="experience.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">experience</a>
+        <a href="skills.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">skills</a>
+        <a href="contact.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">contact</a>
+        <button id="theme-toggle" class="relative w-14 h-7 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors" title="Toggle theme">
+          <span class="absolute left-1 top-1 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-7 flex items-center justify-center">
+            <svg class="w-3 h-3 text-zinc-600 dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+            <svg class="w-3 h-3 text-zinc-400 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+          </span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 md:hidden">
+        <button id="theme-toggle-mobile" class="relative w-12 h-6 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors">
+          <span class="absolute left-0.5 top-0.5 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-6"></span>
+        </button>
+        <button id="mobile-menu-btn" class="text-zinc-600 dark:text-zinc-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#0a0a0a] border-t border-zinc-200 dark:border-zinc-800">
+      <div class="px-6 py-4 space-y-3 text-sm">
+        <a href="about.html" class="block text-zinc-900 dark:text-zinc-100 font-medium">about</a>
+        <a href="projects.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">projects</a>
+        <a href="experience.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">experience</a>
+        <a href="skills.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">skills</a>
+        <a href="contact.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-16 px-6">
+    <div class="max-w-4xl mx-auto">
+      <p class="text-zinc-500 mb-4 text-sm tracking-wider uppercase font-medium">About Me</p>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+        The story behind the code
+      </h1>
+      <p class="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl">
+        From electronics engineering to building payment systems that handle real money for real patients.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-12 px-6">
+    <div class="max-w-4xl mx-auto">
+      
+      <!-- Introduction -->
+      <div class="prose prose-zinc dark:prose-invert max-w-none">
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 mb-12">
+          <div class="flex items-start gap-6 flex-col md:flex-row">
+            <div class="w-32 h-32 rounded-2xl bg-zinc-200 dark:bg-zinc-800 p-0.5 flex-shrink-0">
+              <div class="w-full h-full rounded-2xl bg-white dark:bg-zinc-900 flex items-center justify-center">
+                <span class="text-3xl font-bold text-zinc-400">SB</span>
+              </div>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold mb-2">Sushant Behal</h2>
+              <p class="text-zinc-600 dark:text-zinc-400 mb-4">Senior Software Engineer at Veersa Technology</p>
+              <p class="text-zinc-600 dark:text-zinc-400">
+                I'm a backend-focused engineer based in New Delhi, India. I spend my days building payment 
+                infrastructure for healthcare systems — the kind of code where bugs mean real money 
+                going to the wrong place and real patients not getting their bills right.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- My Journey -->
+        <h2 class="text-3xl font-bold mb-6">My Journey</h2>
+        
+        <div class="space-y-6 text-zinc-600 dark:text-zinc-400 leading-relaxed mb-12">
+          <p>
+            I didn't start in software. I studied <span class="text-zinc-900 dark:text-zinc-200">Electronics & Communication Engineering</span> 
+            at MSIT (GGSIPU), where I got fascinated by how systems work at a fundamental level. But somewhere 
+            between circuits and signal processing, I discovered that I loved building software even more — 
+            especially the kind that solves real problems for real people.
+          </p>
+          
+          <p>
+            My first real exposure to production systems came at <span class="text-zinc-900 dark:text-zinc-200">HUDCO</span> in 2021, 
+            where I built an LSTM-based stock forecasting model. It was a data science internship, but what 
+            really stuck with me was the satisfaction of building something that could actually predict 
+            outcomes with 90%+ accuracy.
+          </p>
+          
+          <p>
+            In 2022, I joined <span class="text-zinc-900 dark:text-zinc-200">Veersa Technology</span> as an intern working on 
+            Amplio Learning — a platform for students with learning disabilities. This is where I learned 
+            what "production" really means. I took API response times from 3+ seconds to under 500ms using 
+            PostgreSQL full-text search, and I built accessible UIs that needed to work for users who 
+            couldn't interact with software the way most people do.
+          </p>
+          
+          <p>
+            Then came <span class="text-zinc-900 dark:text-zinc-200">healthcare payments</span> — and everything changed. Since 
+            July 2023, I've been working on a platform that processes payment plans, integrates with Epic EHR 
+            systems, and handles everything from credit card transactions to HSA/FSA split payments. This is 
+            the most complex domain I've ever worked in, and I love it.
+          </p>
+          
+          <p>
+            In January 2026, I was promoted to <span class="text-zinc-900 dark:text-zinc-200">Senior Software Engineer</span>. 
+            Now I lead technical decisions across multiple services, mentor a team of 6 developers and interns, 
+            and I'm the primary developer on our Epic EHR integration microservice — 11,000+ lines of production 
+            Ruby code with comprehensive test coverage.
+          </p>
+        </div>
+
+        <!-- Engineering Philosophy -->
+        <h2 class="text-3xl font-bold mb-6">Engineering Philosophy</h2>
+        
+        <div class="bg-zinc-50 dark:bg-zinc-900/30 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 mb-12">
+          <blockquote class="text-2xl font-medium text-zinc-900 dark:text-zinc-200 mb-4 border-l-4 border-zinc-400 dark:border-zinc-500 pl-6">
+            "The best code is the code never written."
+          </blockquote>
+          <p class="text-zinc-500">
+            — My guiding principle for every technical decision
+          </p>
+        </div>
+
+        <div class="space-y-6 text-zinc-600 dark:text-zinc-400 leading-relaxed mb-12">
+          <p>
+            I believe in being a <span class="text-zinc-900 dark:text-zinc-200">"lazy" engineer</span> — and by lazy, I mean 
+            efficient. Before writing any code, I ask: Does this need to be built at all? Does the standard 
+            library already do this? Can this be one line instead of ten?
+          </p>
+          
+          <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6 my-8">
+            <h4 class="font-semibold text-zinc-900 dark:text-zinc-200 mb-4">My Code Review Checklist:</h4>
+            <ul class="space-y-2">
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>Does this solve the actual problem, not a hypothetical future one?</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>Is there existing code/library that already does this?</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>Can this be simpler while still being correct?</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>Are the tests testing behavior, not implementation?</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>Will someone understand this code in 6 months?</span>
+              </li>
+            </ul>
+          </div>
+          
+          <p>
+            That said, I'm <span class="text-zinc-900 dark:text-zinc-200">never lazy about</span>: input validation at trust 
+            boundaries, error handling that prevents data loss, security, accessibility, and comprehensive 
+            testing. When real money is involved, there's no room for shortcuts in the places that matter.
+          </p>
+        </div>
+
+        <!-- What Excites Me -->
+        <h2 class="text-3xl font-bold mb-6">What Excites Me</h2>
+        
+        <div class="grid md:grid-cols-2 gap-6 mb-12">
+          <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+            <div class="w-12 h-12 bg-zinc-200 dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Bug Hunting</h3>
+            <p class="text-zinc-500 text-sm">
+              There's nothing quite like tracking down a production bug that's been haunting the system for 
+              months. The detective work, the "aha!" moment, the comprehensive test suite that ensures it 
+              never happens again.
+            </p>
+          </div>
+          
+          <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+            <div class="w-12 h-12 bg-zinc-200 dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">API Design</h3>
+            <p class="text-zinc-500 text-sm">
+              Designing APIs that are intuitive to use, properly versioned, well-documented, and that handle 
+              edge cases gracefully. The Template Method pattern for client libraries is particularly 
+              satisfying.
+            </p>
+          </div>
+          
+          <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+            <div class="w-12 h-12 bg-zinc-200 dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Mentoring</h3>
+            <p class="text-zinc-500 text-sm">
+              Teaching is the best way to learn. Building training programs, conducting code reviews, and 
+              watching junior developers grow into confident engineers is incredibly rewarding.
+            </p>
+          </div>
+          
+          <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+            <div class="w-12 h-12 bg-zinc-200 dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Performance</h3>
+            <p class="text-zinc-500 text-sm">
+              Taking a slow query from 3+ seconds to under 500ms. Redesigning a search system to find 
+              "ghost records" that were invisible before. Making things fast is deeply satisfying.
+            </p>
+          </div>
+        </div>
+
+        <!-- AI-Powered Development -->
+        <h2 class="text-3xl font-bold mb-6">AI-Powered Development</h2>
+        
+        <div class="space-y-6 text-zinc-600 dark:text-zinc-400 leading-relaxed mb-12">
+          <p>
+            I'm deeply invested in leveraging AI to amplify engineering productivity. My workflow integrates 
+            AI tools at every stage of development:
+          </p>
+          
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+              <h4 class="font-semibold text-zinc-900 dark:text-zinc-200 mb-3">Primary Tools</h4>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-500">•</span>
+                  <span><span class="text-zinc-900 dark:text-zinc-200">Claude Code</span> — Primary driver for complex implementations and architectural decisions</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-500">•</span>
+                  <span><span class="text-zinc-900 dark:text-zinc-200">Cursor IDE</span> — Custom skills for codebase-specific workflows</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-500">•</span>
+                  <span><span class="text-zinc-900 dark:text-zinc-200">AI-assisted debugging</span> — For production issues and complex investigations</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+              <h4 class="font-semibold text-zinc-900 dark:text-zinc-200 mb-3">ML/NLP Background</h4>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-500">•</span>
+                  <span>LSTM-based forecasting models (90%+ accuracy)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-500">•</span>
+                  <span>Understanding of transformer architectures</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-zinc-500">•</span>
+                  <span>Practical prompt engineering for development</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <p>
+            I lead AI training workshops for my team, helping engineers integrate these tools effectively 
+            into their daily workflow while maintaining code quality and understanding.
+          </p>
+        </div>
+
+        <!-- Beyond Code -->
+        <h2 class="text-3xl font-bold mb-6">Beyond Code</h2>
+        
+        <div class="space-y-6 text-zinc-600 dark:text-zinc-400 leading-relaxed mb-12">
+          <p>
+            When I'm not debugging production issues or reviewing pull requests, you'll find me:
+          </p>
+          
+          <ul class="space-y-3 ml-6">
+            <li class="flex items-start gap-3">
+              <span class="text-zinc-400">•</span>
+              <span>Exploring AI-assisted development tools and figuring out how to integrate them into 
+              team workflows effectively</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-zinc-400">•</span>
+              <span>Building side projects to learn new technologies (currently interested in Rust and 
+              distributed systems)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-zinc-400">•</span>
+              <span>Reading about system design and architecture patterns</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-zinc-400">•</span>
+              <span>Contributing to open source when I find bugs or missing features</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Current Focus -->
+        <h2 class="text-3xl font-bold mb-6">What I'm Currently Working On</h2>
+        
+        <div class="bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 rounded-2xl p-8 mb-12">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="inline-block w-2 h-2 bg-zinc-900 dark:bg-white rounded-full animate-pulse"></span>
+            <span class="text-zinc-600 dark:text-zinc-400 text-sm font-medium">Currently Active</span>
+          </div>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-4">
+              <span class="w-2 h-2 mt-2 bg-zinc-400 dark:bg-zinc-500 rounded-full flex-shrink-0"></span>
+              <div>
+                <p class="text-zinc-900 dark:text-zinc-200 font-medium">Epic EHR Integration Microservice</p>
+                <p class="text-zinc-500 text-sm">Primary developer on card-present EMV transactions and pharmacy payment orchestration</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="w-2 h-2 mt-2 bg-zinc-400 dark:bg-zinc-500 rounded-full flex-shrink-0"></span>
+              <div>
+                <p class="text-zinc-900 dark:text-zinc-200 font-medium">Payment API Ruby Gem</p>
+                <p class="text-zinc-500 text-sm">Maintaining and extending the gem architecture for 10+ payment endpoints</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="w-2 h-2 mt-2 bg-zinc-400 dark:bg-zinc-500 rounded-full flex-shrink-0"></span>
+              <div>
+                <p class="text-zinc-900 dark:text-zinc-200 font-medium">Team Mentorship</p>
+                <p class="text-zinc-500 text-sm">Leading training programs for 4 interns and 2 junior developers</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center py-12 border-t border-zinc-200 dark:border-zinc-800">
+        <h3 class="text-2xl font-bold mb-4">Want to know more?</h3>
+        <p class="text-zinc-500 mb-6">Check out my projects or get in touch directly.</p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a href="projects.html" class="border border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 px-6 py-3 rounded-lg font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 transition">
+            View Projects
+          </a>
+          <a href="contact.html" class="border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 px-6 py-3 rounded-lg font-medium hover:border-zinc-500 transition">
+            Contact Me
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="py-12 px-6 border-t border-zinc-200 dark:border-zinc-800"></footer>
+
+  <script src="components.js"></script>
+</body>
+</html>

@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills | Sushant Behal</title>
+  <meta name="description" content="Technical skills and proficiency levels of Sushant Behal - Senior Software Engineer.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .skill-progress {
+      height: 8px;
+      background: #e4e4e7;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    .dark .skill-progress {
+      background: #27272a;
+    }
+    .skill-progress-bar {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 1s ease-out;
+      background: linear-gradient(90deg, #3f3f46, #52525b);
+    }
+    .dark .skill-progress-bar {
+      background: linear-gradient(90deg, #a1a1aa, #d4d4d8);
+    }
+  </style>
+</head>
+<body class="bg-white dark:bg-[#0a0a0a] text-zinc-900 dark:text-zinc-100 antialiased transition-colors">
+  
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-md z-50">
+    <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="font-semibold text-lg">Sushant</a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-zinc-600 dark:text-zinc-400">
+        <a href="about.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">about</a>
+        <a href="projects.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">projects</a>
+        <a href="experience.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">experience</a>
+        <a href="skills.html" class="text-zinc-900 dark:text-zinc-100 font-medium">skills</a>
+        <a href="contact.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">contact</a>
+        <button id="theme-toggle" class="relative w-14 h-7 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors" title="Toggle theme">
+          <span class="absolute left-1 top-1 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-7 flex items-center justify-center">
+            <svg class="w-3 h-3 text-zinc-600 dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+            <svg class="w-3 h-3 text-zinc-400 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+          </span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 md:hidden">
+        <button id="theme-toggle-mobile" class="relative w-12 h-6 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors">
+          <span class="absolute left-0.5 top-0.5 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-6"></span>
+        </button>
+        <button id="mobile-menu-btn" class="text-zinc-600 dark:text-zinc-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#0a0a0a] border-t border-zinc-200 dark:border-zinc-800">
+      <div class="px-6 py-4 space-y-3 text-sm">
+        <a href="about.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">about</a>
+        <a href="projects.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">projects</a>
+        <a href="experience.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">experience</a>
+        <a href="skills.html" class="block text-zinc-900 dark:text-zinc-100 font-medium">skills</a>
+        <a href="contact.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <p class="text-zinc-500 mb-4 text-sm tracking-wider uppercase font-medium">Technical Skills</p>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+        My Tech Stack
+      </h1>
+      <p class="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl">
+        A comprehensive overview of the technologies I work with, along with my proficiency levels 
+        and years of experience with each.
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills Legend -->
+  <section class="pb-8 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-wrap gap-6 text-sm">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-zinc-900 dark:bg-white"></div>
+          <span class="text-zinc-500">Expert (90-100%)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-zinc-600 dark:bg-zinc-400"></div>
+          <span class="text-zinc-500">Advanced (75-89%)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-zinc-400 dark:bg-zinc-500"></div>
+          <span class="text-zinc-500">Proficient (60-74%)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-zinc-300 dark:bg-zinc-600"></div>
+          <span class="text-zinc-500">Intermediate (40-59%)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programming Languages -->
+  <section class="py-12 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+        <span class="w-10 h-10 bg-zinc-100 dark:bg-zinc-800 rounded-xl flex items-center justify-center">
+          <svg class="w-5 h-5 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+          </svg>
+        </span>
+        Programming Languages
+      </h2>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Java -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Java 21</h3>
+              <p class="text-zinc-500 text-sm">3+ years · Primary language</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">95%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 95%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">
+            Spring ecosystem, Hibernate/JPA, modern Java features (records, pattern matching, text blocks), 
+            stream API, concurrent programming.
+          </p>
+        </div>
+
+        <!-- Ruby -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Ruby</h3>
+              <p class="text-zinc-500 text-sm">3+ years · Daily use</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">90%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 90%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">
+            Rails 7, metaprogramming, gem development, RSpec/FactoryBot, Mongoid, 
+            API client architecture, background jobs.
+          </p>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">JavaScript (ES6+)</h3>
+              <p class="text-zinc-500 text-sm">3+ years · Frontend & Node</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">80%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 80%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">
+            React.js, ES6+ features, async/await, DOM manipulation, module systems, 
+            build tools (Webpack, npm scripts).
+          </p>
+        </div>
+
+        <!-- Python -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Python</h3>
+              <p class="text-zinc-500 text-sm">2+ years · ML & Scripting</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">70%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 70%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">
+            Django, Flask, data analysis (pandas, numpy), ML basics (TensorFlow, LSTM), 
+            automation scripts, Tkinter.
+          </p>
+        </div>
+
+        <!-- SQL -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">SQL</h3>
+              <p class="text-zinc-500 text-sm">3+ years · Daily use</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">90%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 90%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">
+            Complex queries, query optimization, indexing strategies, stored procedures, 
+            PostgreSQL full-text search, MySQL internals.
+          </p>
+        </div>
+
+        <!-- GraphQL -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">GraphQL</h3>
+              <p class="text-zinc-500 text-sm">1+ years · API development</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">70%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 70%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">
+            Schema design, mutations, custom types, resolvers, 
+            digital wallet integrations (Apple Pay, Google Pay).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frameworks & Libraries -->
+  <section class="py-12 px-6 bg-zinc-50 dark:bg-zinc-900/30">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+        <span class="w-10 h-10 bg-white dark:bg-zinc-800 rounded-xl flex items-center justify-center">
+          <svg class="w-5 h-5 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+          </svg>
+        </span>
+        Frameworks & Libraries
+      </h2>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Spring MVC -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Spring MVC</h3>
+              <p class="text-zinc-500 text-sm">3+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">95%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 95%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Controllers, request mapping, form handling, validation, interceptors.</p>
+        </div>
+
+        <!-- Spring Security -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Spring Security</h3>
+              <p class="text-zinc-500 text-sm">3+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">90%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 90%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Authentication, authorization, @PreAuthorize, CSRF, OAuth2.</p>
+        </div>
+
+        <!-- Spring Batch -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Spring Batch</h3>
+              <p class="text-zinc-500 text-sm">2+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">85%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 85%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Job configuration, readers/writers, chunk processing, scheduling.</p>
+        </div>
+
+        <!-- Rails 7 -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Rails 7</h3>
+              <p class="text-zinc-500 text-sm">3+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">90%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 90%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">MVC patterns, Active Record, API mode, concerns, service objects.</p>
+        </div>
+
+        <!-- Hibernate/JPA -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Hibernate/JPA</h3>
+              <p class="text-zinc-500 text-sm">3+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">90%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 90%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Criteria API, HQL, entity mapping, caching, Envers auditing.</p>
+        </div>
+
+        <!-- React.js -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">React.js</h3>
+              <p class="text-zinc-500 text-sm">2+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">75%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 75%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Hooks, Context API, component patterns, state management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Databases -->
+  <section class="py-12 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+        <span class="w-10 h-10 bg-zinc-100 dark:bg-zinc-800 rounded-xl flex items-center justify-center">
+          <svg class="w-5 h-5 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+          </svg>
+        </span>
+        Databases
+      </h2>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- MySQL -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">MySQL</h3>
+              <p class="text-zinc-500 text-sm">3+ years · Primary RDBMS</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">90%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 90%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">
+            Query optimization, indexing, transactions, Liquibase migrations, TestContainers integration.
+          </p>
+        </div>
+
+        <!-- PostgreSQL -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">PostgreSQL</h3>
+              <p class="text-zinc-500 text-sm">2+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">85%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 85%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">
+            Full-text search, pg_trgm extension, JSON/JSONB, advanced features.
+          </p>
+        </div>
+
+        <!-- MongoDB -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">MongoDB</h3>
+              <p class="text-zinc-500 text-sm">2+ years · Mongoid ODM</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">80%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 80%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">
+            Document modeling, aggregation pipelines, indexing, Mongoid migrations.
+          </p>
+        </div>
+
+        <!-- Redis -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Redis</h3>
+              <p class="text-zinc-500 text-sm">2+ years · Caching & Rate Limiting</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">85%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 85%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">
+            Caching strategies, sliding window rate limiting, MULTI/INCR/EXPIRE, pub/sub.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testing -->
+  <section class="py-12 px-6 bg-zinc-50 dark:bg-zinc-900/30">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+        <span class="w-10 h-10 bg-white dark:bg-zinc-800 rounded-xl flex items-center justify-center">
+          <svg class="w-5 h-5 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </span>
+        Testing
+      </h2>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- JUnit 5 -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">JUnit 5</h3>
+              <p class="text-zinc-500 text-sm">3+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">95%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 95%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Parameterized tests, nested classes, extensions, assertions.</p>
+        </div>
+
+        <!-- RSpec -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">RSpec</h3>
+              <p class="text-zinc-500 text-sm">3+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">95%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 95%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">BDD style, matchers, shared examples, request specs, 700+ line suites.</p>
+        </div>
+
+        <!-- Mockito -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Mockito</h3>
+              <p class="text-zinc-500 text-sm">3+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">90%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 90%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Mocking, stubbing, argument captors, verification modes.</p>
+        </div>
+
+        <!-- TestContainers -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">TestContainers</h3>
+              <p class="text-zinc-500 text-sm">2+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">85%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 85%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">MySQL containers, integration testing, DAO test suites.</p>
+        </div>
+
+        <!-- FactoryBot -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">FactoryBot</h3>
+              <p class="text-zinc-500 text-sm">3+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">90%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 90%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Factories, traits, sequences, associations, build strategies.</p>
+        </div>
+
+        <!-- WebMock -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">WebMock</h3>
+              <p class="text-zinc-500 text-sm">2+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">85%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 85%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">HTTP stubbing, request expectations, external API mocking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DevOps & Tools -->
+  <section class="py-12 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+        <span class="w-10 h-10 bg-zinc-100 dark:bg-zinc-800 rounded-xl flex items-center justify-center">
+          <svg class="w-5 h-5 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </span>
+        DevOps & Tools
+      </h2>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Docker -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Docker</h3>
+              <p class="text-zinc-500 text-sm">3+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">85%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 85%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Containerization, Docker Compose, multi-stage builds.</p>
+        </div>
+
+        <!-- Git -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Git</h3>
+              <p class="text-zinc-500 text-sm">4+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">95%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 95%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Branching strategies, rebasing, conflict resolution, hooks.</p>
+        </div>
+
+        <!-- GitLab CI/CD -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">GitLab CI/CD</h3>
+              <p class="text-zinc-500 text-sm">3+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">85%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 85%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Pipeline configuration, jobs, artifacts, deployment stages.</p>
+        </div>
+
+        <!-- Maven -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">Maven</h3>
+              <p class="text-zinc-500 text-sm">3+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">90%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 90%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Multi-module projects, dependency management, plugins.</p>
+        </div>
+
+        <!-- AWS -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">AWS</h3>
+              <p class="text-zinc-500 text-sm">2+ years · S3, CodeArtifact</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">70%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 70%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">S3 operations, CodeArtifact for gem hosting, basic ECS.</p>
+        </div>
+
+        <!-- RabbitMQ -->
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">RabbitMQ</h3>
+              <p class="text-zinc-500 text-sm">2+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">80%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 80%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Queues, exchanges, bindings, message consumers, dead letters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Other Skills -->
+  <section class="py-12 px-6 bg-zinc-50 dark:bg-zinc-900/30">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+        <span class="w-10 h-10 bg-white dark:bg-zinc-800 rounded-xl flex items-center justify-center">
+          <svg class="w-5 h-5 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </span>
+        Other Skills
+      </h2>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- OpenTelemetry -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">OpenTelemetry</h3>
+              <p class="text-zinc-500 text-sm">1+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">75%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 75%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Distributed tracing, span instrumentation, context propagation.</p>
+        </div>
+
+        <!-- SCSS -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">SCSS</h3>
+              <p class="text-zinc-500 text-sm">2+ years</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">75%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 75%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">Variables, mixins, nesting, Bootstrap customization.</p>
+        </div>
+
+        <!-- XML -->
+        <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="font-semibold text-lg">XML</h3>
+              <p class="text-zinc-500 text-sm">2+ years · EHR integrations</p>
+            </div>
+            <span class="text-zinc-600 dark:text-zinc-400 font-mono text-sm">85%</span>
+          </div>
+          <div class="skill-progress mb-4">
+            <div class="skill-progress-bar" style="width: 85%"></div>
+          </div>
+          <p class="text-zinc-500 text-sm">XML construction, parsing, JSPX/TagX, healthcare message formats.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6">Interested in working together?</h2>
+      <p class="text-zinc-600 dark:text-zinc-400 mb-8">
+        Check out my projects to see these skills in action, or get in touch to discuss your needs.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="projects.html" class="border border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 px-8 py-4 rounded-lg font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 transition">
+          View Projects
+        </a>
+        <a href="contact.html" class="border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 px-8 py-4 rounded-lg font-medium hover:border-zinc-500 transition">
+          Contact Me
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="py-12 px-6 border-t border-zinc-200 dark:border-zinc-800"></footer>
+
+  <script src="components.js"></script>
+</body>
+</html>

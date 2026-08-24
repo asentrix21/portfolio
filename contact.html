@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Sushant Behal</title>
+  <meta name="description" content="Get in touch with Sushant Behal.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body { font-family: 'Inter', system-ui, sans-serif; }</style>
+</head>
+<body class="bg-white dark:bg-[#0a0a0a] text-zinc-900 dark:text-zinc-100 antialiased transition-colors">
+  
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-md z-50">
+    <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="font-semibold text-lg">Sushant</a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-zinc-600 dark:text-zinc-400">
+        <a href="about.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">about</a>
+        <a href="projects.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">projects</a>
+        <a href="experience.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">experience</a>
+        <a href="skills.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">skills</a>
+        <a href="contact.html" class="text-zinc-900 dark:text-zinc-100 font-medium">contact</a>
+        <button id="theme-toggle" class="relative w-14 h-7 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors" title="Toggle theme">
+          <span class="absolute left-1 top-1 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-7 flex items-center justify-center">
+            <svg class="w-3 h-3 text-zinc-600 dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+            <svg class="w-3 h-3 text-zinc-400 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+          </span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 md:hidden">
+        <button id="theme-toggle-mobile" class="relative w-12 h-6 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors">
+          <span class="absolute left-0.5 top-0.5 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-6"></span>
+        </button>
+        <button id="mobile-menu-btn" class="text-zinc-600 dark:text-zinc-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#0a0a0a] border-t border-zinc-200 dark:border-zinc-800">
+      <div class="px-6 py-4 space-y-3 text-sm">
+        <a href="about.html" class="block text-zinc-600 dark:text-zinc-400">about</a>
+        <a href="projects.html" class="block text-zinc-600 dark:text-zinc-400">projects</a>
+        <a href="experience.html" class="block text-zinc-600 dark:text-zinc-400">experience</a>
+        <a href="skills.html" class="block text-zinc-600 dark:text-zinc-400">skills</a>
+        <a href="contact.html" class="block text-zinc-900 dark:text-zinc-100 font-medium">contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-12 px-6">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-4xl font-bold mb-6">let's connect</h1>
+      <p class="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        i'm always open to discussing backend architecture, payment systems, or new opportunities.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Options -->
+  <section class="py-12 px-6">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-xs font-medium tracking-[0.2em] uppercase text-zinc-500 mb-8">GET IN TOUCH</h2>
+      <div class="space-y-6">
+        <a href="mailto:sushantbehal.awge@gmail.com" class="block p-6 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-zinc-400 dark:hover:border-zinc-600 transition group">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-medium mb-1 group-hover:underline">email</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400">sushantbehal.awge@gmail.com</p>
+            </div>
+            <span class="text-zinc-400">→</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/sushant-behal-39a73b239" target="_blank" class="block p-6 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-zinc-400 dark:hover:border-zinc-600 transition group">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-medium mb-1 group-hover:underline">linkedin</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400">linkedin.com/in/sushant-behal</p>
+            </div>
+            <span class="text-zinc-400">↗</span>
+          </div>
+        </a>
+        <a href="https://github.com/asentrix21" target="_blank" class="block p-6 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-zinc-400 dark:hover:border-zinc-600 transition group">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-medium mb-1 group-hover:underline">github</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400">github.com/asentrix21</p>
+            </div>
+            <span class="text-zinc-400">↗</span>
+          </div>
+        </a>
+        <div class="p-6 border border-zinc-200 dark:border-zinc-800 rounded-xl">
+          <h3 class="font-medium mb-1">phone</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">+91-9717447481</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="py-12 px-6">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-xs font-medium tracking-[0.2em] uppercase text-zinc-500 mb-6">LOCATION</h2>
+      <p class="text-zinc-600 dark:text-zinc-400">
+        based in <span class="text-zinc-900 dark:text-zinc-100 font-medium">New Delhi, India</span>. 
+        open to remote work and flexible with timezones for async collaboration.
+      </p>
+    </div>
+  </section>
+
+  <!-- Response Time -->
+  <section class="py-16 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="text-sm text-zinc-500 mb-4">typically responds within 24 hours</p>
+      <a href="mailto:sushantbehal.awge@gmail.com" class="inline-block border border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 px-8 py-4 rounded-lg font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 transition">
+        send me an email →
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="py-12 px-6 border-t border-zinc-200 dark:border-zinc-800"></footer>
+
+  <script src="components.js"></script>
+</body>
+</html>

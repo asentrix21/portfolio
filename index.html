@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sushant Behal</title>
+  <meta name="description" content="Senior Software Engineer specializing in healthcare payments and distributed systems.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .link-underline { text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body class="bg-white dark:bg-[#0a0a0a] text-zinc-900 dark:text-zinc-100 antialiased transition-colors">
+  
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-md z-50">
+    <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="font-semibold text-lg">Sushant</a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-zinc-600 dark:text-zinc-400">
+        <a href="about.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">about</a>
+        <a href="projects.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">projects</a>
+        <a href="experience.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">experience</a>
+        <a href="skills.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">skills</a>
+        <a href="contact.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">contact</a>
+        <!-- Theme Toggle Switch -->
+        <button id="theme-toggle" class="relative w-14 h-7 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors" title="Toggle theme">
+          <span class="absolute left-1 top-1 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-7 flex items-center justify-center">
+            <svg class="w-3 h-3 text-zinc-600 dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+            <svg class="w-3 h-3 text-zinc-400 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+          </span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 md:hidden">
+        <button id="theme-toggle-mobile" class="relative w-12 h-6 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors">
+          <span class="absolute left-0.5 top-0.5 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-6"></span>
+        </button>
+        <button id="mobile-menu-btn" class="text-zinc-600 dark:text-zinc-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#0a0a0a] border-t border-zinc-200 dark:border-zinc-800">
+      <div class="px-6 py-4 space-y-3 text-sm">
+        <a href="about.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">about</a>
+        <a href="projects.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">projects</a>
+        <a href="experience.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">experience</a>
+        <a href="skills.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">skills</a>
+        <a href="contact.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-32 pb-20 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <!-- Left: Text -->
+        <div>
+          <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+            hey, i'm sushant!
+          </h1>
+          <p class="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
+            i'm a senior software engineer at <a href="https://veersatech.com" target="_blank" class="text-zinc-900 dark:text-zinc-100 link-underline font-medium">Veersa Technology</a> building healthcare payment systems. i specialize in Java, Ruby, and distributed architecture. previously worked on payment gateways and billing infrastructure.
+          </p>
+          <a href="contact.html" class="inline-block border border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 px-6 py-3 rounded-lg font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 transition">
+            let's connect
+          </a>
+        </div>
+        <!-- Right: Photo placeholder -->
+        <div class="flex justify-center md:justify-end">
+          <div class="relative">
+            <div class="w-64 h-80 bg-zinc-100 dark:bg-zinc-800 rounded-2xl overflow-hidden">
+              <!-- Photo will go here -->
+              <div class="w-full h-full flex items-center justify-center text-zinc-400 dark:text-zinc-600">
+                <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+              </div>
+            </div>
+            <p class="text-center text-sm text-zinc-500 mt-3">New Delhi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What I Do Section -->
+  <section class="py-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-xs font-medium tracking-[0.2em] uppercase text-zinc-500 mb-8">WHAT I DO</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="font-medium mb-2">Backend</h3>
+          <p class="text-sm text-zinc-500">Java/Spring, Ruby/Rails, APIs</p>
+        </div>
+        <div>
+          <h3 class="font-medium mb-2">Payments</h3>
+          <p class="text-sm text-zinc-500">Healthcare billing, integrations</p>
+        </div>
+        <div>
+          <h3 class="font-medium mb-2">Architecture</h3>
+          <p class="text-sm text-zinc-500">Distributed systems, optimization</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="py-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-xs font-medium tracking-[0.2em] uppercase text-zinc-500 mb-8">FEATURED PROJECTS</h2>
+      <div class="space-y-4">
+        <a href="projects.html" class="group block py-4 border-b border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition">
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-medium group-hover:underline">Payment API Client Gem</h3>
+            <span class="text-sm text-zinc-500">Ruby</span>
+          </div>
+          <p class="text-sm text-zinc-500 mt-1">Template method pattern for 10+ payment endpoints</p>
+        </a>
+        <a href="projects.html#bug" class="group block py-4 border-b border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition">
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-medium group-hover:underline">$934 Bug Fix</h3>
+            <span class="text-sm text-zinc-500">Java</span>
+          </div>
+          <p class="text-sm text-zinc-500 mt-1">Hibernate HashSet non-determinism investigation</p>
+        </a>
+        <a href="projects.html#ehr" class="group block py-4 border-b border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition">
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-medium group-hover:underline">EHR Integration</h3>
+            <span class="text-sm text-zinc-500">Rails</span>
+          </div>
+          <p class="text-sm text-zinc-500 mt-1">Epic card-present EMV transactions</p>
+        </a>
+      </div>
+      <a href="projects.html" class="inline-block mt-6 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition">
+        view all →
+      </a>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section class="py-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-xs font-medium tracking-[0.2em] uppercase text-zinc-500 mb-4">TECH STACK</h2>
+      <p class="text-zinc-500">
+        Java, Ruby, Spring, Rails, MySQL, PostgreSQL, Redis, AWS, Docker, RabbitMQ
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="py-12 px-6 border-t border-zinc-200 dark:border-zinc-800"></footer>
+
+  <script src="components.js"></script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experience | Sushant Behal</title>
+  <meta name="description" content="Professional experience and career journey of Sushant Behal.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-white dark:bg-[#0a0a0a] text-zinc-900 dark:text-zinc-100 antialiased transition-colors">
+  
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-md z-50">
+    <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="font-semibold text-lg">Sushant</a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-zinc-600 dark:text-zinc-400">
+        <a href="about.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">about</a>
+        <a href="projects.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">projects</a>
+        <a href="experience.html" class="text-zinc-900 dark:text-zinc-100 font-medium">experience</a>
+        <a href="skills.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">skills</a>
+        <a href="contact.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">contact</a>
+        <button id="theme-toggle" class="relative w-14 h-7 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors" title="Toggle theme">
+          <span class="absolute left-1 top-1 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-7 flex items-center justify-center">
+            <svg class="w-3 h-3 text-zinc-600 dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+            <svg class="w-3 h-3 text-zinc-400 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+          </span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 md:hidden">
+        <button id="theme-toggle-mobile" class="relative w-12 h-6 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors">
+          <span class="absolute left-0.5 top-0.5 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-6"></span>
+        </button>
+        <button id="mobile-menu-btn" class="text-zinc-600 dark:text-zinc-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#0a0a0a] border-t border-zinc-200 dark:border-zinc-800">
+      <div class="px-6 py-4 space-y-3 text-sm">
+        <a href="about.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">about</a>
+        <a href="projects.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">projects</a>
+        <a href="experience.html" class="block text-zinc-900 dark:text-zinc-100 font-medium">experience</a>
+        <a href="skills.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">skills</a>
+        <a href="contact.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-16 px-6">
+    <div class="max-w-4xl mx-auto">
+      <p class="text-zinc-500 mb-4 text-sm tracking-wider uppercase font-medium">Experience</p>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+        My Career Journey
+      </h1>
+      <p class="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl">
+        From data science intern to senior software engineer — building payment systems 
+        and mentoring teams along the way.
+      </p>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-12 px-6">
+    <div class="max-w-4xl mx-auto">
+      
+      <!-- Role 1: Senior Software Engineer -->
+      <div class="relative pl-8 pb-16 border-l-2 border-zinc-900 dark:border-zinc-100">
+        <div class="absolute -left-2 top-0 w-4 h-4 bg-zinc-900 dark:bg-zinc-100 rounded-full"></div>
+        
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 md:p-8 ml-4">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full text-xs font-medium">Current Role</span>
+            <span class="text-zinc-500 text-sm">Jan 2026 – Present</span>
+          </div>
+          
+          <h2 class="text-2xl font-bold mb-2">Senior Software Engineer</h2>
+          <p class="text-zinc-600 dark:text-zinc-400 mb-4">Veersa Technology · Healthcare Payments Platform</p>
+          
+          <div class="text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-4">
+            <p>
+              Promoted to lead technical decisions across multiple services in a 30+ microservices 
+              ecosystem. Primary developer on Epic EHR integration and payment API infrastructure.
+            </p>
+            
+            <h4 class="text-zinc-900 dark:text-zinc-200 font-medium pt-2">Key Responsibilities:</h4>
+            <ul class="space-y-2 ml-4">
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">→</span>
+                <span>Leading technical architecture decisions for payment processing systems</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">→</span>
+                <span>Primary developer on Epic EHR integration microservice (11,000+ lines)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">→</span>
+                <span>Mentoring 4 interns and 2 junior developers</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">→</span>
+                <span>Conducting code reviews and building training curricula</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">→</span>
+                <span>Leading AI-assisted development workshops</span>
+              </li>
+            </ul>
+
+            <h4 class="text-zinc-900 dark:text-zinc-200 font-medium pt-4">Notable Achievements:</h4>
+            <ul class="space-y-2 ml-4">
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>Designed Ruby gem architecture enabling 10+ payment API endpoints</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>Fixed $934 payment misallocation bug (Hibernate HashSet non-determinism)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>Built progressive rate limiter with Redis sliding windows</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="flex flex-wrap gap-2 mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-800">
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">Java 21</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">Ruby</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">Spring</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">Rails 7</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">Redis</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">GraphQL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role 2: Software Engineer -->
+      <div class="relative pl-8 pb-16 border-l-2 border-zinc-300 dark:border-zinc-700">
+        <div class="absolute -left-2 top-0 w-4 h-4 bg-zinc-400 dark:bg-zinc-600 rounded-full"></div>
+        
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 md:p-8 ml-4">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="text-zinc-500 text-sm">Jul 2023 – Jan 2026</span>
+            <span class="text-zinc-400 text-sm">· 2 years 6 months</span>
+          </div>
+          
+          <h2 class="text-2xl font-bold mb-2">Software Engineer</h2>
+          <p class="text-zinc-600 dark:text-zinc-400 mb-4">Veersa Technology · Healthcare Payments Platform</p>
+          
+          <div class="text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-4">
+            <p>
+              Joined the healthcare payments team to build patient payment plans, billing systems, 
+              and Epic EHR integrations. Grew from implementing features to owning entire subsystems.
+            </p>
+            
+            <h4 class="text-zinc-900 dark:text-zinc-200 font-medium pt-2">Key Contributions:</h4>
+            <ul class="space-y-2 ml-4">
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">→</span>
+                <span>Built card-present EMV transaction model (534 lines) for point-of-care payments</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">→</span>
+                <span>Implemented HSA/FSA split-payment logic for pharmacy transactions</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">→</span>
+                <span>Rewrote transaction search system with dual-path Hibernate architecture</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">→</span>
+                <span>Engineered NACHA bank validation module with OAuth2 (700+ lines of tests)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">→</span>
+                <span>Implemented Apple Pay / Google Pay via GraphQL mutations</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">→</span>
+                <span>Built Adyen webhook handlers for payment lifecycle management</span>
+              </li>
+            </ul>
+
+            <h4 class="text-zinc-900 dark:text-zinc-200 font-medium pt-4">Technical Growth:</h4>
+            <ul class="space-y-2 ml-4">
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>Mastered Java/Spring ecosystem and Hibernate internals</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>Became proficient in Ruby/Rails for microservice development</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>Developed expertise in healthcare payment domain</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="flex flex-wrap gap-2 mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-800">
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">Java</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">Ruby</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">Hibernate</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">MySQL</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">MongoDB</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">RSpec</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role 3: Full-Stack Developer Intern -->
+      <div class="relative pl-8 pb-16 border-l-2 border-zinc-300 dark:border-zinc-700">
+        <div class="absolute -left-2 top-0 w-4 h-4 bg-zinc-400 dark:bg-zinc-600 rounded-full"></div>
+        
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 md:p-8 ml-4">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="text-zinc-500 text-sm">Jul 2022 – Jun 2023</span>
+            <span class="text-zinc-400 text-sm">· 1 year</span>
+          </div>
+          
+          <h2 class="text-2xl font-bold mb-2">Full-Stack Developer Intern</h2>
+          <p class="text-zinc-600 dark:text-zinc-400 mb-4">Veersa Technology · Amplio Learning</p>
+          
+          <div class="text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-4">
+            <p>
+              Built accessible learning interfaces for a speech, language, and dyslexia intervention 
+              platform serving students with learning disabilities. First exposure to production systems.
+            </p>
+            
+            <h4 class="text-zinc-900 dark:text-zinc-200 font-medium pt-2">Key Achievements:</h4>
+            <ul class="space-y-2 ml-4">
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>
+                  <span class="text-zinc-900 dark:text-zinc-200">Query Optimization:</span> Replaced slow ILIKE queries with 
+                  PostgreSQL Full-Text Search (pg_trgm) across 4 joined tables, reducing response times 
+                  from 3+ seconds to under 500ms
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>
+                  <span class="text-zinc-900 dark:text-zinc-200">Accessible UI:</span> Built dynamic learning interfaces with 
+                  React.js and Context API, handling real-time user inputs for students with special needs
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>
+                  Learned production debugging, code review practices, and professional development workflows
+                </span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="flex flex-wrap gap-2 mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-800">
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">React.js</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">PostgreSQL</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">pg_trgm</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">Context API</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">Accessibility</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role 4: Data Science Intern -->
+      <div class="relative pl-8 pb-8 border-l-2 border-zinc-200 dark:border-zinc-800">
+        <div class="absolute -left-2 top-0 w-4 h-4 bg-zinc-300 dark:bg-zinc-700 rounded-full"></div>
+        <div class="absolute -left-2 bottom-0 w-4 h-4 bg-zinc-200 dark:bg-zinc-800 rounded-full"></div>
+        
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 md:p-8 ml-4">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="text-zinc-500 text-sm">Jul 2021 – Oct 2021</span>
+            <span class="text-zinc-400 text-sm">· 4 months</span>
+          </div>
+          
+          <h2 class="text-2xl font-bold mb-2">Data Science Intern</h2>
+          <p class="text-zinc-600 dark:text-zinc-400 mb-4">HUDCO · New Delhi</p>
+          
+          <div class="text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-4">
+            <p>
+              First professional experience. Built ML models and automation tools for a 
+              government housing finance corporation.
+            </p>
+            
+            <h4 class="text-zinc-900 dark:text-zinc-200 font-medium pt-2">Key Projects:</h4>
+            <ul class="space-y-2 ml-4">
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>
+                  <span class="text-zinc-900 dark:text-zinc-200">ML Forecasting:</span> Developed LSTM-based stock price 
+                  forecasting model achieving 90%+ prediction accuracy on historical data
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 mt-1">✓</span>
+                <span>
+                  <span class="text-zinc-900 dark:text-zinc-200">Automation Tools:</span> Built Python tools (Tkinter GUI) 
+                  for loan interest calculations and QR code generation
+                </span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="flex flex-wrap gap-2 mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-800">
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">Python</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">TensorFlow</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">LSTM</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">Tkinter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="py-16 px-6 bg-zinc-50 dark:bg-zinc-900/30">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold mb-8">Education</h2>
+      
+      <div class="bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 md:p-8">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+          <div>
+            <h3 class="text-xl font-bold mb-2">Bachelor of Technology</h3>
+            <p class="text-zinc-600 dark:text-zinc-400 mb-2">Electronics & Communication Engineering</p>
+            <p class="text-zinc-500">Maharaja Surajmal Institute of Technology, GGSIPU</p>
+            <p class="text-zinc-400 text-sm">New Delhi, India</p>
+          </div>
+          <div class="md:text-right">
+            <p class="text-3xl font-bold">84%</p>
+            <p class="text-zinc-500 text-sm">2019 – 2023</p>
+          </div>
+        </div>
+        
+        <div class="mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-800">
+          <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+            While studying electronics and communication, I developed a strong interest in software 
+            development through side projects and coursework. The engineering fundamentals — 
+            understanding systems at a low level, signal processing, and mathematical modeling — 
+            continue to inform how I approach software architecture today.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership -->
+  <section class="py-16 px-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold mb-8">Leadership & Mentorship</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="w-12 h-12 bg-zinc-100 dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Team Leadership</h3>
+          <p class="text-zinc-500 text-sm leading-relaxed">
+            Currently mentoring 4 interns and leading 2 junior developers. Built a structured training 
+            program with spreadsheet-based progress tracking covering Ruby on Rails, Django, React, 
+            and microservices architecture.
+          </p>
+        </div>
+
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="w-12 h-12 bg-zinc-100 dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Curriculum Design</h3>
+          <p class="text-zinc-500 text-sm leading-relaxed">
+            Designed a capstone project requiring interns to build a full e-commerce platform using 
+            Flask and Django microservices with an admin dashboard. Conducted code reviews and 
+            deployment oversight throughout.
+          </p>
+        </div>
+
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="w-12 h-12 bg-zinc-100 dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">AI Training</h3>
+          <p class="text-zinc-500 text-sm leading-relaxed">
+            Led workshops on AI-assisted development, training the team on configuring and integrating 
+            AI coding tools into their daily workflow to accelerate development velocity.
+          </p>
+        </div>
+
+        <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6">
+          <div class="w-12 h-12 bg-zinc-100 dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-zinc-600 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Code Reviews</h3>
+          <p class="text-zinc-500 text-sm leading-relaxed">
+            Conducting thorough code reviews focused on architecture patterns, test coverage, 
+            and maintainability. Emphasis on teaching "why" not just "what" to change.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 px-6 bg-zinc-50 dark:bg-zinc-900/30">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6">Let's Work Together</h2>
+      <p class="text-zinc-600 dark:text-zinc-400 mb-8">
+        Interested in my experience? Let's discuss how I can contribute to your team.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="contact.html" class="border border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 px-8 py-4 rounded-lg font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 transition">
+          Get In Touch
+        </a>
+        <a href="projects.html" class="border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 px-8 py-4 rounded-lg font-medium hover:border-zinc-500 transition">
+          View Projects
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="py-12 px-6 border-t border-zinc-200 dark:border-zinc-800"></footer>
+
+  <script src="components.js"></script>
+</body>
+</html>
