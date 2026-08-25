@@ -82,7 +82,7 @@
       </h1>
       <p class="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl">
         Detailed case studies of technical problems I've solved. Each project represents real production 
-        code handling real money and real patients.
+        code running at scale.
       </p>
     </div>
   </section>
@@ -98,9 +98,9 @@
             <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Ruby</span>
             <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">API Design</span>
           </div>
-          <h2 class="text-3xl md:text-4xl font-bold mb-4">Payment API Client Gem</h2>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">API Client Architecture</h2>
           <p class="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl">
-            A Ruby gem architecture enabling 10+ payment API endpoints with inherited HTTP execution, 
+            A Ruby gem architecture enabling 10+ API endpoints with inherited HTTP execution, 
             distributed tracing, and PII-safe logging.
           </p>
         </div>
@@ -110,7 +110,7 @@
           <div>
             <h3 class="font-medium mb-2">Problem</h3>
             <p class="text-zinc-500 text-sm">
-              Payment microservices needed similar HTTP handling, authentication, and logging across 10+ endpoints.
+              Multiple microservices needed similar HTTP handling, authentication, and logging across 10+ endpoints.
             </p>
           </div>
 
@@ -153,9 +153,9 @@
             <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Java</span>
             <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Hibernate</span>
           </div>
-          <h2 class="text-3xl md:text-4xl font-bold mb-4">$934 Payment Misallocation Fix</h2>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">ORM Non-determinism Fix</h2>
           <p class="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl">
-            Diagnosed and fixed a production payment misallocation caused by Hibernate's 
+            Diagnosed and fixed a production data misallocation caused by Hibernate's 
             non-deterministic HashSet iteration.
           </p>
         </div>
@@ -165,7 +165,7 @@
           <div>
             <h3 class="font-medium mb-2">Problem</h3>
             <p class="text-zinc-500 text-sm">
-              $934 payment adjustment landing on wrong installment. Intermittent, couldn't reproduce in QA.
+              $934 transaction landing on wrong record. Intermittent, couldn't reproduce in QA.
             </p>
           </div>
 
@@ -213,12 +213,12 @@
           <div class="flex flex-wrap items-center gap-3 mb-4">
             <span class="text-xs bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full font-medium">Integration</span>
             <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Ruby/Rails</span>
-            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Healthcare</span>
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Enterprise</span>
           </div>
-          <h2 class="text-3xl md:text-4xl font-bold mb-4">EHR Integration Microservice</h2>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Enterprise System Integration</h2>
           <p class="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl">
-            Primary developer on a Rails microservice integrating with Epic EHR systems for 
-            card-present EMV transactions and pharmacy payments.
+            Primary developer on a Rails microservice integrating with enterprise EHR systems for 
+            card-present EMV transactions and point-of-sale flows.
           </p>
         </div>
         
@@ -227,14 +227,14 @@
           <div>
             <h3 class="font-medium mb-2">Overview</h3>
             <p class="text-zinc-500 text-sm">
-              Rails microservice bridging Epic EHR with payment gateway for point-of-care transactions at registration desks, pharmacy counters, and bedside tablets.
+              Rails microservice bridging enterprise systems with transaction gateway for point-of-service transactions across multiple touchpoints.
             </p>
           </div>
 
           <div>
             <h3 class="font-medium mb-2">Key Features</h3>
             <p class="text-zinc-500 text-sm">
-              Card-present EMV transactions, HSA/FSA split payments, pharmacy payment flows, Epic-compliant XML responses.
+              Card-present EMV transactions, split-tender logic, multi-method flows, compliant XML responses.
             </p>
           </div>
 
@@ -253,7 +253,7 @@
             </div>
           </div>
 
-          <p class="text-xs text-zinc-500">Rails 7, Ruby, RSpec, Epic EHR</p>
+          <p class="text-xs text-zinc-500">Rails 7, Ruby, RSpec, Enterprise Integration</p>
         </div>
       </div>
     </div>
@@ -293,11 +293,11 @@
 
         <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
           <div class="flex justify-between items-baseline mb-3">
-            <h3 class="font-medium">NACHA Bank Validation</h3>
+            <h3 class="font-medium">Bank Routing Validation</h3>
             <span class="text-sm text-zinc-500">Ruby</span>
           </div>
           <p class="text-sm text-zinc-500 leading-relaxed">
-            4-class module for validating bank routing numbers via NACHA's API. Implements OAuth2 
+            4-class module for validating bank routing numbers via external API. Implements OAuth2 
             client_credentials flow, retry-safe Net::HTTP transport with exponential backoff, and 
             auto-approve-on-timeout failsafe for graceful degradation. Refined across 6+ code review 
             cycles with 700+ lines of RSpec coverage.
@@ -311,8 +311,8 @@
           </div>
           <p class="text-sm text-zinc-500 leading-relaxed">
             End-to-end Apple Pay and Google Pay implementation via GraphQL mutations with custom 
-            input/output types. Integrated with Adyen payment gateway including OFFER_CLOSED webhook 
-            handling for stalled 3DS authentication flows. Handles tokenization, merchant validation, 
+            input/output types. Integrated with payment processor including webhook handling for 
+            stalled 3DS authentication flows. Handles tokenization, merchant validation, 
             and payment sheet callbacks.
           </p>
         </div>
@@ -325,7 +325,7 @@
     <div class="max-w-3xl mx-auto text-center">
       <h2 class="text-3xl font-bold mb-6">Want to work together?</h2>
       <p class="text-zinc-600 dark:text-zinc-400 mb-8">
-        I'm always interested in discussing complex backend challenges or payment system architecture.
+        I'm always interested in discussing complex backend challenges and system architecture.
       </p>
       <div class="flex flex-wrap gap-4 justify-center">
         <a href="contact.html" class="border border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 px-8 py-4 rounded-lg font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 transition">
