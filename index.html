@@ -4,7 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sushant Behal</title>
-  <meta name="description" content="Senior Software Engineer specializing in backend systems, APIs, and distributed architecture.">
+  <meta name="description" content="Backend engineer with 3.5 years in healthcare payments: Ruby on Rails, Java, payment-gateway integrations.">
+  
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sushantbehal.work/">
+  <meta property="og:title" content="Sushant Behal - Senior Software Engineer">
+  <meta property="og:description" content="Backend engineer with 3.5 years in healthcare payments: Ruby on Rails, Java, payment-gateway integrations.">
+  <meta property="og:image" content="https://sushantbehal.work/photo.png">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sushant Behal - Senior Software Engineer">
+  <meta name="twitter:description" content="Backend engineer with 3.5 years in healthcare payments: Ruby on Rails, Java, payment-gateway integrations.">
+  <meta name="twitter:image" content="https://sushantbehal.work/photo.png">
+  
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
@@ -84,7 +98,7 @@
             hey, i'm sushant!
           </h1>
           <p class="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
-            senior software engineer at <a href="https://veersatech.com" target="_blank" class="text-zinc-900 dark:text-zinc-100 link-underline font-medium">Veersa Technologies</a>. i build APIs, distributed systems, and enterprise integrations in Java and Ruby. passionate about AI-assisted development and mentoring junior engineers.
+            backend engineer with 3.5 years building healthcare payment systems in Ruby on Rails and Java, as a senior software engineer at <a href="https://veersatech.com" target="_blank" class="text-zinc-900 dark:text-zinc-100 link-underline font-medium">Veersa Technologies</a>. i work on payment-gateway integrations, checkout flows and performance, and i mentor interns.
           </p>
           <a href="contact.html" class="inline-block border border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 px-6 py-3 rounded-lg font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 transition">
             let's connect
@@ -110,15 +124,15 @@
       <div class="grid md:grid-cols-3 gap-8">
         <div>
           <h3 class="font-medium mb-2">Backend</h3>
-          <p class="text-sm text-zinc-500">Java/Spring, Ruby/Rails, APIs</p>
+          <p class="text-sm text-zinc-500">Ruby on Rails, Java/Spring, REST and GraphQL APIs</p>
         </div>
         <div>
-          <h3 class="font-medium mb-2">Systems</h3>
-          <p class="text-sm text-zinc-500">Distributed architecture, integrations</p>
+          <h3 class="font-medium mb-2">Payments</h3>
+          <p class="text-sm text-zinc-500">Gateway integrations, tokenization, EMV, ACH, 3DS</p>
         </div>
         <div>
           <h3 class="font-medium mb-2">AI + Mentorship</h3>
-          <p class="text-sm text-zinc-500">AI workflows, team development</p>
+          <p class="text-sm text-zinc-500">Mentoring interns, code reviews, AI-assisted development</p>
         </div>
       </div>
     </div>
@@ -129,26 +143,26 @@
     <div class="max-w-5xl mx-auto">
       <h2 class="text-xs font-medium tracking-[0.2em] uppercase text-zinc-500 mb-8">FEATURED PROJECTS</h2>
       <div class="space-y-4">
-        <a href="projects.html" class="group block py-4 border-b border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition">
+        <a href="projects.html#search" class="group block py-4 border-b border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition">
           <div class="flex justify-between items-baseline">
-            <h3 class="font-medium group-hover:underline">API Client Architecture</h3>
-            <span class="text-sm text-zinc-500">Ruby</span>
-          </div>
-          <p class="text-sm text-zinc-500 mt-1">Template method pattern for 10+ API endpoints</p>
-        </a>
-        <a href="projects.html#bug" class="group block py-4 border-b border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition">
-          <div class="flex justify-between items-baseline">
-            <h3 class="font-medium group-hover:underline">ORM Non-determinism Fix</h3>
+            <h3 class="font-medium group-hover:underline">Phone Search: 103 s to an Indexed Lookup</h3>
             <span class="text-sm text-zinc-500">Java</span>
           </div>
-          <p class="text-sm text-zinc-500 mt-1">Hibernate HashSet iteration order investigation</p>
+          <p class="text-sm text-zinc-500 mt-1">Normalized lookup table and a Spring Batch backfill with keyset paging</p>
+        </a>
+        <a href="projects.html#gem" class="group block py-4 border-b border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition">
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-medium group-hover:underline">Payment Gateway Migration</h3>
+            <span class="text-sm text-zinc-500">Ruby</span>
+          </div>
+          <p class="text-sm text-zinc-500 mt-1">Client gem and per-token routing so two gateways ran side by side</p>
         </a>
         <a href="projects.html#ehr" class="group block py-4 border-b border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition">
           <div class="flex justify-between items-baseline">
-            <h3 class="font-medium group-hover:underline">Enterprise System Integration</h3>
+            <h3 class="font-medium group-hover:underline">Checkout Embedded in Epic MyChart</h3>
             <span class="text-sm text-zinc-500">Rails</span>
           </div>
-          <p class="text-sm text-zinc-500 mt-1">Card-present EMV transactions microservice</p>
+          <p class="text-sm text-zinc-500 mt-1">Tokenized card and eCheck payments, EMV card-present, HSA/FSA</p>
         </a>
       </div>
       <a href="projects.html" class="inline-block mt-6 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition">
@@ -162,7 +176,7 @@
     <div class="max-w-5xl mx-auto">
       <h2 class="text-xs font-medium tracking-[0.2em] uppercase text-zinc-500 mb-4">TECH STACK</h2>
       <p class="text-zinc-500">
-        Java, Ruby, Spring, Rails, MySQL, PostgreSQL, Redis, AWS, Docker, RabbitMQ
+        Ruby, Rails, Java, Spring, Hibernate, MySQL, PostgreSQL, Redis, React, GraphQL, Docker, RabbitMQ
       </p>
     </div>
   </section>

@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | Sushant Behal</title>
   <meta name="description" content="Featured technical projects and case studies by Sushant Behal.">
+  
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sushantbehal.work/projects.html">
+  <meta property="og:title" content="Projects - Sushant Behal">
+  <meta property="og:description" content="Featured technical projects and case studies by Sushant Behal.">
+  <meta property="og:image" content="https://sushantbehal.work/photo.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
@@ -81,27 +88,87 @@
         Featured Work
       </h1>
       <p class="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl">
-        Detailed case studies of technical problems I've solved. Each project represents real production 
-        code running at scale.
+        Case studies of problems I've solved on a production healthcare payments platform, 
+        in Ruby on Rails and Java.
       </p>
     </div>
   </section>
 
-  <!-- Project 1: Ruby Gem -->
+  <!-- Project 1: Search performance -->
+  <section id="search" class="py-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-zinc-100 dark:bg-zinc-800/50 p-8 md:p-12">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full font-medium">Performance</span>
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Java</span>
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Hibernate</span>
+          </div>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Phone Search: 103 s to an Indexed Lookup</h2>
+          <p class="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl">
+            Made staff phone-number search fast on a multi-million-row table without altering the table itself.
+          </p>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-8 md:p-12 space-y-6">
+          <div>
+            <h3 class="font-medium mb-2">Problem</h3>
+            <p class="text-zinc-500 text-sm">
+              Phone numbers were stored in many formats, so the search normalized them inside the query. No index could help, and one search took about 103 seconds in production.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-medium mb-2">Solution</h3>
+            <p class="text-zinc-500 text-sm">
+              A separate lookup table of normalized digits with its own index, kept in sync on every write at the data-access layer. Existing rows were backfilled with a Spring Batch job, and the new search stayed behind a feature flag until the backfill finished.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-medium mb-2">Lesson</h3>
+            <p class="text-zinc-500 text-sm">
+              The first backfill used an anti-join and slowed to about 2.7 s per chunk as it progressed. Switching to keyset paging (WHERE id &gt; last ORDER BY id) held it at about 6 ms per chunk.
+            </p>
+          </div>
+
+          <div class="flex gap-8 text-sm">
+            <div>
+              <p class="text-2xl font-semibold">~103 s</p>
+              <p class="text-zinc-500">Before</p>
+            </div>
+            <div>
+              <p class="text-2xl font-semibold">Indexed</p>
+              <p class="text-zinc-500">After</p>
+            </div>
+            <div>
+              <p class="text-2xl font-semibold">~6 ms</p>
+              <p class="text-zinc-500">Per backfill chunk</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-zinc-500">Java, Hibernate, Spring Batch, MySQL, Liquibase</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project 2: Gateway migration -->
   <section id="gem" class="py-16 px-6">
     <div class="max-w-5xl mx-auto">
       <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
         <!-- Header -->
         <div class="bg-zinc-100 dark:bg-zinc-800/50 p-8 md:p-12">
           <div class="flex flex-wrap items-center gap-3 mb-4">
-            <span class="text-xs bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full font-medium">Architecture</span>
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full font-medium">Integration</span>
             <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Ruby</span>
             <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">API Design</span>
           </div>
-          <h2 class="text-3xl md:text-4xl font-bold mb-4">API Client Architecture</h2>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Payment Gateway Migration</h2>
           <p class="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl">
-            A Ruby gem architecture enabling 10+ API endpoints with inherited HTTP execution, 
-            distributed tracing, and PII-safe logging.
+            Moved healthcare card and eCheck payments to a new payment gateway while the old processor stayed live.
           </p>
         </div>
         
@@ -110,101 +177,46 @@
           <div>
             <h3 class="font-medium mb-2">Problem</h3>
             <p class="text-zinc-500 text-sm">
-              Multiple microservices needed similar HTTP handling, authentication, and logging across 10+ endpoints.
+              Clients had to move to a new gateway one at a time, and every saved payment method had to keep working.
             </p>
           </div>
 
           <div>
             <h3 class="font-medium mb-2">Solution</h3>
             <p class="text-zinc-500 text-sm">
-              Template Method pattern with inherited HTTP execution, OAuth2 auth, 13-field PII masking, and OpenTelemetry tracing.
+              A Ruby client gem for the new gateway (tokenize, submit, void, refund, returned eChecks), shaped like the existing processor's gem. In the API, each token records which gateway issued it, and a processor factory sends every call to the right one.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-medium mb-2">Lesson</h3>
+            <p class="text-zinc-500 text-sm">
+              A swapped ID in one response mapping slipped through. I now write contract tests against real sample responses for any mapping.
             </p>
           </div>
 
           <div class="flex gap-8 text-sm">
             <div>
-              <p class="text-2xl font-semibold">10+</p>
-              <p class="text-zinc-500">Endpoints</p>
+              <p class="text-2xl font-semibold">2</p>
+              <p class="text-zinc-500">Gateways side by side</p>
             </div>
             <div>
-              <p class="text-2xl font-semibold">13</p>
-              <p class="text-zinc-500">PII Fields</p>
+              <p class="text-2xl font-semibold">5</p>
+              <p class="text-zinc-500">Payment operations</p>
             </div>
             <div>
-              <p class="text-2xl font-semibold">6+</p>
-              <p class="text-zinc-500">Reviews</p>
+              <p class="text-2xl font-semibold">Per token</p>
+              <p class="text-zinc-500">Gateway routing</p>
             </div>
           </div>
 
-          <p class="text-xs text-zinc-500">Ruby, OAuth2, OpenTelemetry, RSpec</p>
+          <p class="text-xs text-zinc-500">Ruby, Rails, RSpec, Strategy + Factory patterns</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Project 2: Bug Fix -->
-  <section id="bug" class="py-16 px-6">
-    <div class="max-w-5xl mx-auto">
-      <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
-        <!-- Header -->
-        <div class="bg-zinc-100 dark:bg-zinc-800/50 p-8 md:p-12">
-          <div class="flex flex-wrap items-center gap-3 mb-4">
-            <span class="text-xs bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full font-medium">Bug Investigation</span>
-            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Java</span>
-            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Hibernate</span>
-          </div>
-          <h2 class="text-3xl md:text-4xl font-bold mb-4">ORM Non-determinism Fix</h2>
-          <p class="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl">
-            Diagnosed and fixed a production data misallocation caused by Hibernate's 
-            non-deterministic HashSet iteration.
-          </p>
-        </div>
-        
-        <!-- Content -->
-        <div class="p-8 md:p-12 space-y-6">
-          <div>
-            <h3 class="font-medium mb-2">Problem</h3>
-            <p class="text-zinc-500 text-sm">
-              $934 transaction landing on wrong record. Intermittent, couldn't reproduce in QA.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="font-medium mb-2">Root Cause</h3>
-            <p class="text-zinc-500 text-sm">
-              Hibernate Set uses HashSet by default. Iteration order is non-deterministic and changes between JVM runs.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="font-medium mb-2">Solution</h3>
-            <p class="text-zinc-500 text-sm">
-              Deterministic Comparator sorting by due date, creation timestamp, then ID. 271-line test suite covering edge cases.
-            </p>
-          </div>
-
-          <div class="flex gap-8 text-sm">
-            <div>
-              <p class="text-2xl font-semibold">$934</p>
-              <p class="text-zinc-500">Fixed</p>
-            </div>
-            <div>
-              <p class="text-2xl font-semibold">271</p>
-              <p class="text-zinc-500">Test Lines</p>
-            </div>
-            <div>
-              <p class="text-2xl font-semibold">0</p>
-              <p class="text-zinc-500">Regressions</p>
-            </div>
-          </div>
-
-          <p class="text-xs text-zinc-500">Java, Hibernate, JUnit</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 3: EHR Integration -->
+  <!-- Project 3: Epic MyChart checkout -->
   <section id="ehr" class="py-16 px-6">
     <div class="max-w-5xl mx-auto">
       <div class="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
@@ -213,12 +225,11 @@
           <div class="flex flex-wrap items-center gap-3 mb-4">
             <span class="text-xs bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full font-medium">Integration</span>
             <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Ruby/Rails</span>
-            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Enterprise</span>
+            <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Healthcare</span>
           </div>
-          <h2 class="text-3xl md:text-4xl font-bold mb-4">Enterprise System Integration</h2>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Checkout Embedded in Epic MyChart</h2>
           <p class="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl">
-            Primary developer on a Rails microservice integrating with enterprise EHR systems for 
-            card-present EMV transactions and point-of-sale flows.
+            Core developer of the payment page hospitals embed in Epic MyChart, and of the gateway API Epic calls to take payments.
           </p>
         </div>
         
@@ -227,33 +238,33 @@
           <div>
             <h3 class="font-medium mb-2">Overview</h3>
             <p class="text-zinc-500 text-sm">
-              Rails microservice bridging enterprise systems with transaction gateway for point-of-service transactions across multiple touchpoints.
+              Epic loads the checkout in an iframe and calls our API server to server. Card and eCheck details are tokenized, so card data never touches our servers.
             </p>
           </div>
 
           <div>
             <h3 class="font-medium mb-2">Key Features</h3>
             <p class="text-zinc-500 text-sm">
-              Card-present EMV transactions, split-tender logic, multi-method flows, compliant XML responses.
+              Card-present EMV payments on a physical terminal within Epic's request time limit, pharmacy HSA/FSA partial approvals, and Pay-by-Link for staff.
             </p>
           </div>
 
           <div class="flex gap-8 text-sm">
             <div>
-              <p class="text-2xl font-semibold">11K+</p>
-              <p class="text-zinc-500">Lines</p>
+              <p class="text-2xl font-semibold">Card + eCheck</p>
+              <p class="text-zinc-500">Tokenized</p>
             </div>
             <div>
-              <p class="text-2xl font-semibold">534</p>
-              <p class="text-zinc-500">EMV Model</p>
+              <p class="text-2xl font-semibold">EMV</p>
+              <p class="text-zinc-500">Card-present</p>
             </div>
             <div>
-              <p class="text-2xl font-semibold">100%</p>
-              <p class="text-zinc-500">Coverage</p>
+              <p class="text-2xl font-semibold">HSA/FSA</p>
+              <p class="text-zinc-500">Partial approvals</p>
             </div>
           </div>
 
-          <p class="text-xs text-zinc-500">Rails 7, Ruby, RSpec, Enterprise Integration</p>
+          <p class="text-xs text-zinc-500">Rails, Ruby, RSpec, XML APIs</p>
         </div>
       </div>
     </div>
@@ -267,53 +278,47 @@
       <div class="space-y-8">
         <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
           <div class="flex justify-between items-baseline mb-3">
+            <h3 class="font-medium">P1: Duplicate Patient Notifications</h3>
+            <span class="text-sm text-zinc-500">SQL</span>
+          </div>
+          <p class="text-sm text-zinc-500 leading-relaxed">
+            A nightly job sent duplicate eCheck-return notifications to patients at every client. The cause was a join that matched several configuration rows per transaction. Instead of hiding it with DISTINCT, I fixed the join so each transaction gets exactly its own configuration. One of 23 P1/P2 escalations I've taken from investigation to fix.
+          </p>
+        </div>
+        <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="flex justify-between items-baseline mb-3">
+            <h3 class="font-medium">Empty-Token Guard</h3>
+            <span class="text-sm text-zinc-500">Java</span>
+          </div>
+          <p class="text-sm text-zinc-500 leading-relaxed">
+            When the gateway timed out, payment methods were being saved without a token, and every later payment on them failed. One guard in the shared service now covers every vault path and fails before the only database write. Its error message contains no payment details.
+          </p>
+        </div>
+        <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="flex justify-between items-baseline mb-3">
             <h3 class="font-medium">Progressive Rate Limiter</h3>
             <span class="text-sm text-zinc-500">Ruby/Redis</span>
           </div>
           <p class="text-sm text-zinc-500 leading-relaxed">
-            Redis-backed rate limiter using atomic sliding-window operations (MULTI/INCR/EXPIRE). 
-            Features escalating block durations from 15 minutes to 24 hours and fail-open error handling 
-            to prevent Redis outages from blocking legitimate users. Replaced 50+ lines of duplicated 
-            controller code across multiple endpoints.
+            A Redis-backed rate limiter for the card payment page, built after a penetration-test finding about automated abuse. Repeated failures lead to progressively longer blocks, while normal patients never notice it.
           </p>
         </div>
-
         <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
           <div class="flex justify-between items-baseline mb-3">
-            <h3 class="font-medium">Transaction Search Rewrite</h3>
-            <span class="text-sm text-zinc-500">Java</span>
-          </div>
-          <p class="text-sm text-zinc-500 leading-relaxed">
-            Rewrote monolithic subquery search into a dual-path architecture using Hibernate Criteria API 
-            and Restrictions.or(). The new implementation discovered previously invisible "ghost payer" 
-            records that were orphaned by a data migration. Includes a 350-line DAO integration test suite 
-            with TestContainers MySQL.
-          </p>
-        </div>
-
-        <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
-          <div class="flex justify-between items-baseline mb-3">
-            <h3 class="font-medium">Bank Routing Validation</h3>
+            <h3 class="font-medium">Bank-Account Validation</h3>
             <span class="text-sm text-zinc-500">Ruby</span>
           </div>
           <p class="text-sm text-zinc-500 leading-relaxed">
-            4-class module for validating bank routing numbers via external API. Implements OAuth2 
-            client_credentials flow, retry-safe Net::HTTP transport with exponential backoff, and 
-            auto-approve-on-timeout failsafe for graceful degradation. Refined across 6+ code review 
-            cycles with 700+ lines of RSpec coverage.
+            eCheck bank-account (NACHA) validation through an internal API, using OAuth2 client credentials, behind a feature toggle so it could be enabled per client.
           </p>
         </div>
-
         <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
           <div class="flex justify-between items-baseline mb-3">
-            <h3 class="font-medium">Digital Wallet Integration</h3>
-            <span class="text-sm text-zinc-500">GraphQL</span>
+            <h3 class="font-medium">Digital Wallets &amp; 3DS</h3>
+            <span class="text-sm text-zinc-500">React/GraphQL</span>
           </div>
           <p class="text-sm text-zinc-500 leading-relaxed">
-            End-to-end Apple Pay and Google Pay implementation via GraphQL mutations with custom 
-            input/output types. Integrated with payment processor including webhook handling for 
-            stalled 3DS authentication flows. Handles tokenization, merchant validation, 
-            and payment sheet callbacks.
+            Apple Pay and Google Pay in the patient app (React components and a GraphQL mutation), plus an Adyen webhook handler that expires 3D Secure payments a patient abandoned partway.
           </p>
         </div>
       </div>

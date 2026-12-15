@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | Sushant Behal</title>
   <meta name="description" content="Learn about Sushant Behal - Senior Software Engineer specializing in backend systems and distributed architecture.">
+  
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sushantbehal.work/about.html">
+  <meta property="og:title" content="About - Sushant Behal">
+  <meta property="og:description" content="Learn about Sushant Behal - Senior Software Engineer specializing in backend systems and distributed architecture.">
+  <meta property="og:image" content="https://sushantbehal.work/photo.png">
+  
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
@@ -104,9 +112,9 @@
               <h2 class="text-2xl font-bold mb-2">Sushant Behal</h2>
               <p class="text-zinc-600 dark:text-zinc-400 mb-4">Senior Software Engineer at Veersa Technologies</p>
               <p class="text-zinc-600 dark:text-zinc-400">
-                I'm a backend-focused engineer based in New Delhi, India. I spend my days building 
-                APIs, enterprise integrations, and transaction systems. The kind of code where bugs 
-                mean real money going to the wrong place.
+                I'm a backend engineer based in New Delhi, India. 
+                I spend my days building healthcare payment systems: gateway integrations, checkout flows and 
+                the APIs behind them. The kind of code where bugs mean real money going to the wrong place.
               </p>
             </div>
           </div>
@@ -125,31 +133,28 @@
           
           <p>
             My first real exposure to production systems came at <span class="text-zinc-900 dark:text-zinc-200">HUDCO</span> in 2021, 
-            where I built an LSTM-based stock forecasting model. It was a data science internship, but what 
-            really stuck with me was the satisfaction of building something that could actually predict 
-            outcomes with 90%+ accuracy.
+            where I built an LSTM time-series forecasting prototype and some Python tools for the team. It was a 
+            data science internship, but what really stuck with me was building tools that people actually used.
           </p>
           
           <p>
             In 2022, I joined <span class="text-zinc-900 dark:text-zinc-200">Veersa Technologies</span> as an intern working on 
             Amplio Learning, a platform for students with learning disabilities. This is where I learned 
             what "production" really means. I took API response times from 3+ seconds to under 500ms using 
-            PostgreSQL full-text search, and I built accessible UIs that needed to work for users who 
+            PostgreSQL trigram indexes, and I built accessible UIs that needed to work for users who 
             couldn't interact with software the way most people do.
           </p>
           
           <p>
-            Then came <span class="text-zinc-900 dark:text-zinc-200">enterprise fintech</span>. Everything changed. Since 
-            July 2023, I've been working on platforms that process payment plans, integrate with enterprise EHR 
-            systems, and handle everything from credit card transactions to complex split-tender logic. This is 
-            the most complex domain I've ever worked in, and I love it.
+            Then came <span class="text-zinc-900 dark:text-zinc-200">healthcare payments</span>. Since July 2023, I've worked 
+            on Flywire's healthcare payments platform: patient payment plans, a checkout embedded in Epic MyChart, 
+            card-present EMV payments, digital wallets and a payment-gateway migration. This is the most complex 
+            domain I've ever worked in, and I love it.
           </p>
           
           <p>
             In January 2026, I was promoted to <span class="text-zinc-900 dark:text-zinc-200">Senior Software Engineer</span>. 
-            Now I lead technical decisions across multiple services, mentor a team of 6 developers and interns, 
-            and I'm the primary developer on an enterprise integration microservice with 11,000+ lines of production 
-            Ruby code and comprehensive test coverage.
+            Now I lead 2 developers, mentor 4 interns, and own production escalations from investigation to fix.
           </p>
         </div>
 
@@ -232,8 +237,8 @@
             <h3 class="font-semibold text-lg mb-2">API Design</h3>
             <p class="text-zinc-500 text-sm">
               Designing APIs that are intuitive to use, properly versioned, well-documented, and that handle 
-              edge cases gracefully. The Template Method pattern for client libraries is particularly 
-              satisfying.
+              edge cases gracefully. Integrations where two payment gateways have to run side by side 
+              are particularly satisfying.
             </p>
           </div>
           
@@ -258,8 +263,8 @@
             </div>
             <h3 class="font-semibold text-lg mb-2">Performance</h3>
             <p class="text-zinc-500 text-sm">
-              Taking a slow query from 3+ seconds to under 500ms. Redesigning a search system to find 
-              "ghost records" that were invisible before. Making things fast is deeply satisfying.
+              Taking a phone search from about 103 seconds to an indexed lookup, or an API from 3+ seconds 
+              to under 500ms. Making things fast is deeply satisfying.
             </p>
           </div>
         </div>
@@ -297,7 +302,7 @@
               <ul class="space-y-2 text-sm">
                 <li class="flex items-start gap-2">
                   <span class="text-zinc-500">•</span>
-                  <span>LSTM-based forecasting models (90%+ accuracy)</span>
+                  <span>LSTM time-series forecasting (internship prototype)</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="text-zinc-500">•</span>
@@ -359,22 +364,22 @@
             <li class="flex items-start gap-4">
               <span class="w-2 h-2 mt-2 bg-zinc-400 dark:bg-zinc-500 rounded-full flex-shrink-0"></span>
               <div>
-                <p class="text-zinc-900 dark:text-zinc-200 font-medium">Enterprise Integration Microservice</p>
-                <p class="text-zinc-500 text-sm">Primary developer on card-present EMV transactions and point-of-sale orchestration</p>
+                <p class="text-zinc-900 dark:text-zinc-200 font-medium">Healthcare Payments</p>
+                <p class="text-zinc-500 text-sm">Epic MyChart checkout, card-present EMV and pharmacy payments</p>
               </div>
             </li>
             <li class="flex items-start gap-4">
               <span class="w-2 h-2 mt-2 bg-zinc-400 dark:bg-zinc-500 rounded-full flex-shrink-0"></span>
               <div>
-                <p class="text-zinc-900 dark:text-zinc-200 font-medium">API Client Ruby Gem</p>
-                <p class="text-zinc-500 text-sm">Maintaining and extending the gem architecture for 10+ API endpoints</p>
+                <p class="text-zinc-900 dark:text-zinc-200 font-medium">Learning</p>
+                <p class="text-zinc-500 text-sm">Deepening Java/Spring and system design</p>
               </div>
             </li>
             <li class="flex items-start gap-4">
               <span class="w-2 h-2 mt-2 bg-zinc-400 dark:bg-zinc-500 rounded-full flex-shrink-0"></span>
               <div>
                 <p class="text-zinc-900 dark:text-zinc-200 font-medium">Team Mentorship</p>
-                <p class="text-zinc-500 text-sm">Leading training programs for 4 interns and 2 junior developers</p>
+                <p class="text-zinc-500 text-sm">Leading 2 developers and a training program for 4 interns</p>
               </div>
             </li>
           </ul>
