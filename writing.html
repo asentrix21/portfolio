@@ -8,10 +8,10 @@
   
   <!-- Open Graph / LinkedIn -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sushantbehal.work/writing.html">
+  <meta property="og:url" content="https://asentrix21.github.io/portfolio/writing.html">
   <meta property="og:title" content="Writing - Sushant Behal">
   <meta property="og:description" content="Technical writing by Sushant Behal on backend engineering and payment systems.">
-  <meta property="og:image" content="https://sushantbehal.work/photo.png">
+  <meta property="og:image" content="https://asentrix21.github.io/portfolio/photo.png">
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
@@ -84,27 +84,50 @@
   </nav>
 
   <!-- Hero -->
-  <section class="pt-32 pb-12 px-6">
-    <div class="max-w-3xl mx-auto">
+  <section class="pt-32 pb-16 px-6">
+    <div class="max-w-5xl mx-auto">
       <p class="text-zinc-500 mb-4 text-sm tracking-wider uppercase font-medium">Writing</p>
-      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">Notes from the backend</h1>
-      <p class="text-xl text-zinc-600 dark:text-zinc-400">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+        Notes from the Backend
+      </h1>
+      <p class="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl">
         Short write-ups of problems I've run into building payment systems, and what I learned fixing them.
       </p>
     </div>
   </section>
 
   <!-- Posts -->
-  <section class="pb-24 px-6">
-    <div class="max-w-3xl mx-auto space-y-4">
-      <a href="writing-keyset-pagination.html" class="group block py-6 border-b border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition">
-        <div class="flex justify-between items-baseline gap-4">
-          <h2 class="text-xl font-medium group-hover:underline">Why offset pagination gets slower, and keyset pagination doesn't</h2>
-          <span class="text-sm text-zinc-500 whitespace-nowrap">Dec 2026</span>
+  <section class="py-8 px-6">
+    <div class="max-w-5xl mx-auto space-y-6">
+      <a href="writing-keyset-pagination.html" class="group block bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 md:p-10 hover:border-zinc-400 dark:hover:border-zinc-600 transition">
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <span class="text-xs bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 px-3 py-1 rounded-full font-medium">SQL</span>
+          <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Performance</span>
+          <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Batch jobs</span>
+          <span class="text-sm text-zinc-500 ml-auto">Dec 2026 · 5 min read</span>
         </div>
-        <p class="text-zinc-500 mt-2">A backfill went from 2.7 s to 6 ms per chunk by changing how it paged through the table.</p>
-        <p class="text-xs text-zinc-500 mt-3">SQL · Performance · Batch jobs</p>
+        <h2 class="text-2xl md:text-3xl font-bold mb-3 group-hover:underline">Why offset pagination gets slower, and keyset pagination doesn't</h2>
+        <p class="text-zinc-600 dark:text-zinc-400 max-w-2xl">A backfill went from 2.7 s to 6 ms per chunk by changing how it paged through the table.</p>
+        <p class="text-sm text-zinc-500 mt-6">read →</p>
       </a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6">Want to talk shop?</h2>
+      <p class="text-zinc-600 dark:text-zinc-400 mb-8">
+        Happy to discuss anything here, or the backend problems you're working on.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="contact.html" class="border border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 px-8 py-4 rounded-lg font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 transition">
+          Get In Touch
+        </a>
+        <a href="projects.html" class="border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 px-8 py-4 rounded-lg font-medium hover:border-zinc-500 transition">
+          View Projects
+        </a>
+      </div>
     </div>
   </section>
 

@@ -8,10 +8,10 @@
   
   <!-- Open Graph / LinkedIn -->
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://sushantbehal.work/writing-keyset-pagination.html">
+  <meta property="og:url" content="https://asentrix21.github.io/portfolio/writing-keyset-pagination.html">
   <meta property="og:title" content="Why offset pagination gets slower, and keyset pagination doesn't">
   <meta property="og:description" content="Why OFFSET and anti-join paging slow down on big tables, and how keyset pagination keeps every batch the same size.">
-  <meta property="og:image" content="https://sushantbehal.work/photo.png">
+  <meta property="og:image" content="https://asentrix21.github.io/portfolio/photo.png">
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
@@ -85,11 +85,11 @@
 
   <!-- Post -->
   <article class="pt-32 pb-16 px-6">
-    <div class="max-w-3xl mx-auto">
+    <div class="max-w-5xl mx-auto">
       <a href="writing.html" class="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition">← all writing</a>
       <p class="text-zinc-500 mt-8 mb-4 text-sm tracking-wider uppercase font-medium">December 2026 · 5 min read</p>
-      <h1 class="text-3xl md:text-5xl font-bold mb-10 leading-tight">Why offset pagination gets slower, and keyset pagination doesn't</h1>
-      <div class="space-y-6">
+      <h1 class="text-4xl md:text-5xl font-bold mb-10 leading-tight max-w-4xl">Why offset pagination gets slower, and keyset pagination doesn't</h1>
+      <div class="space-y-6 max-w-3xl">
         <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">I recently had to backfill a lookup table from a production table with a few million rows. The first version worked, and then got slower with every batch. By the time it reached about 3 million rows, each chunk of work took around <strong>2.7 seconds</strong>. One change to how I paged through the table brought that to about <strong>6 milliseconds per chunk</strong>, and it stayed there to the end.</p>
         <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">The change was moving from &ldquo;skip what I've done&rdquo; to &ldquo;start after the last row I saw&rdquo;. This post explains why the first one slows down and the second one doesn't.</p>
         <h2 class="text-2xl font-bold pt-6">The obvious way: OFFSET</h2>
@@ -142,6 +142,24 @@ LIMIT 1000;</code></pre>
       </div>
     </div>
   </article>
+
+  <!-- CTA -->
+  <section class="py-24 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6">Want to talk shop?</h2>
+      <p class="text-zinc-600 dark:text-zinc-400 mb-8">
+        Happy to discuss this post, or the backend problems you're working on.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="contact.html" class="border border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 px-8 py-4 rounded-lg font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 transition">
+          Get In Touch
+        </a>
+        <a href="projects.html" class="border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 px-8 py-4 rounded-lg font-medium hover:border-zinc-500 transition">
+          View Projects
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
   <footer id="footer" class="py-12 px-6 border-t border-zinc-200 dark:border-zinc-800"></footer>
