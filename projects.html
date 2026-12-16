@@ -52,6 +52,7 @@
         <a href="projects.html" class="text-zinc-900 dark:text-zinc-100 font-medium">projects</a>
         <a href="experience.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">experience</a>
         <a href="skills.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">skills</a>
+        <a href="writing.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">writing</a>
         <a href="contact.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition">contact</a>
         <button id="theme-toggle" class="relative w-14 h-7 bg-zinc-200 dark:bg-zinc-700 rounded-full transition-colors" title="Toggle theme">
           <span class="absolute left-1 top-1 w-5 h-5 bg-white dark:bg-zinc-900 rounded-full shadow transition-transform dark:translate-x-7 flex items-center justify-center">
@@ -75,6 +76,7 @@
         <a href="projects.html" class="block text-zinc-900 dark:text-zinc-100 font-medium">projects</a>
         <a href="experience.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">experience</a>
         <a href="skills.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">skills</a>
+        <a href="writing.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">writing</a>
         <a href="contact.html" class="block text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100">contact</a>
       </div>
     </div>
@@ -126,6 +128,28 @@
               A separate lookup table of normalized digits with its own index, kept in sync on every write at the data-access layer. Existing rows were backfilled with a Spring Batch job, and the new search stayed behind a feature flag until the backfill finished.
             </p>
           </div>
+
+          <figure class="space-y-4">
+            <div>
+              <p class="text-xs font-medium tracking-wider uppercase text-zinc-500 mb-2">Before</p>
+              <div class="overflow-x-auto -mx-2 px-2"><svg viewBox="0 0 600 90" class="w-full min-w-[520px] max-w-2xl h-auto" role="img" aria-label="Before: every search normalized every row, forcing a full table scan of about 103 seconds"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fill-zinc-400 dark:fill-zinc-500"/></marker></defs>
+<rect x="5" y="15" width="170" height="60" rx="10" class="fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700" stroke-width="1.5"/><text x="90.0" y="41.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">Staff searches</text><text x="90.0" y="59.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">a phone number</text><line x1="178" y1="45" x2="212" y2="45" class="stroke-zinc-400 dark:stroke-zinc-500" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="215" y="15" width="170" height="60" rx="10" class="fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700" stroke-width="1.5"/><text x="300.0" y="41.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">Query normalizes</text><text x="300.0" y="59.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">every stored number</text><line x1="388" y1="45" x2="422" y2="45" class="stroke-zinc-400 dark:stroke-zinc-500" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="425" y="15" width="170" height="60" rx="10" class="fill-zinc-900 dark:fill-zinc-100 stroke-zinc-300 dark:stroke-zinc-700" stroke-width="1.5"/><text x="510.0" y="41.0" text-anchor="middle" class="fill-white dark:fill-zinc-900" font-size="14">Full table scan</text><text x="510.0" y="59.0" text-anchor="middle" class="fill-white dark:fill-zinc-900" font-size="14">~103 s</text></svg></div>
+            </div>
+            <div>
+              <p class="text-xs font-medium tracking-wider uppercase text-zinc-500 mb-2">After</p>
+              <div class="overflow-x-auto -mx-2 px-2"><svg viewBox="0 0 600 250" class="w-full min-w-[520px] max-w-2xl h-auto" role="img" aria-label="After: searches, saves and a one-time backfill all go through an indexed lookup table of normalized digits"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fill-zinc-400 dark:fill-zinc-500"/></marker></defs>
+<rect x="5" y="15" width="170" height="56" rx="10" class="fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700" stroke-width="1.5"/><text x="90.0" y="39.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">Staff searches</text><text x="90.0" y="57.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">a phone number</text><line x1="178" y1="43" x2="212" y2="43" class="stroke-zinc-400 dark:stroke-zinc-500" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="215" y="15" width="170" height="56" rx="10" class="fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700" stroke-width="1.5"/><text x="300.0" y="39.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">Normalize the</text><text x="300.0" y="57.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">input once</text><line x1="388" y1="43" x2="422" y2="43" class="stroke-zinc-400 dark:stroke-zinc-500" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="5" y="97" width="170" height="56" rx="10" class="fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700" stroke-width="1.5"/><text x="90.0" y="121.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">Account</text><text x="90.0" y="139.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">is saved</text><line x1="178" y1="125" x2="212" y2="125" class="stroke-zinc-400 dark:stroke-zinc-500" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="215" y="97" width="170" height="56" rx="10" class="fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700" stroke-width="1.5"/><text x="300.0" y="121.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">Write normalized</text><text x="300.0" y="139.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">digits (same save)</text><line x1="388" y1="125" x2="422" y2="125" class="stroke-zinc-400 dark:stroke-zinc-500" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="5" y="179" width="170" height="56" rx="10" class="fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700" stroke-width="1.5"/><text x="90.0" y="203.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">Existing</text><text x="90.0" y="221.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">records</text><line x1="178" y1="207" x2="212" y2="207" class="stroke-zinc-400 dark:stroke-zinc-500" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="215" y="179" width="170" height="56" rx="10" class="fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700" stroke-width="1.5"/><text x="300.0" y="203.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">Spring Batch backfill</text><text x="300.0" y="221.0" text-anchor="middle" class="fill-zinc-700 dark:fill-zinc-300" font-size="14">with keyset paging</text><line x1="388" y1="207" x2="422" y2="207" class="stroke-zinc-400 dark:stroke-zinc-500" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="425" y="15" width="170" height="220" rx="10" class="fill-zinc-900 dark:fill-zinc-100 stroke-zinc-300 dark:stroke-zinc-700" stroke-width="1.5"/><text x="510.0" y="85.0" text-anchor="middle" class="fill-white dark:fill-zinc-900" font-size="14">Lookup table</text><text x="510.0" y="103.0" text-anchor="middle" class="fill-white dark:fill-zinc-900" font-size="14"></text><text x="510.0" y="121.0" text-anchor="middle" class="fill-white dark:fill-zinc-900" font-size="14">normalized digits</text><text x="510.0" y="139.0" text-anchor="middle" class="fill-white dark:fill-zinc-900" font-size="14">+ index</text><text x="510.0" y="157.0" text-anchor="middle" class="fill-white dark:fill-zinc-900" font-size="14"></text><text x="510.0" y="175.0" text-anchor="middle" class="fill-white dark:fill-zinc-900" font-size="14">indexed lookup</text></svg></div>
+            </div>
+            <figcaption class="text-xs text-zinc-500">Reads, writes and the one-time backfill all go through one indexed lookup table, so the large table itself never had to change.</figcaption>
+          </figure>
 
           <div>
             <h3 class="font-medium mb-2">Lesson</h3>
