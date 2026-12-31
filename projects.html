@@ -8,10 +8,10 @@
   
   <!-- Open Graph / LinkedIn -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sushantbehal.work/projects.html">
+  <meta property="og:url" content="https://asentrix21.github.io/portfolio/projects.html">
   <meta property="og:title" content="Projects - Sushant Behal">
   <meta property="og:description" content="Featured technical projects and case studies by Sushant Behal.">
-  <meta property="og:image" content="https://sushantbehal.work/photo.png">
+  <meta property="og:image" content="https://asentrix21.github.io/portfolio/photo.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
@@ -91,7 +91,7 @@
       </h1>
       <p class="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl">
         Case studies of problems I've solved on a production healthcare payments platform, 
-        in Ruby on Rails and Java.
+        in Ruby on Rails and Java, plus <a href="#personal" class="underline underline-offset-4">tools I build for myself</a>.
       </p>
     </div>
   </section>
@@ -289,6 +289,44 @@
           </div>
 
           <p class="text-xs text-zinc-500">Rails, Ruby, RSpec, XML APIs</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personal Projects -->
+  <section id="personal" class="py-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-xs font-medium tracking-[0.2em] uppercase text-zinc-500 mb-3">PERSONAL PROJECTS</h2>
+      <p class="text-sm text-zinc-500 mb-8">Tools I built for myself in December 2026, each designed, tested and deployed end to end.</p>
+
+      <div class="space-y-8">
+        <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="flex justify-between items-baseline mb-3 gap-4">
+            <h3 class="font-medium">Gym Tracker <a href="https://gym-tracker-inpj.onrender.com/" class="text-sm text-zinc-500 underline underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-100 ml-2" target="_blank" rel="noopener">Live</a></h3>
+            <span class="text-sm text-zinc-500 shrink-0">React/TypeScript/Supabase</span>
+          </div>
+          <p class="text-sm text-zinc-500 leading-relaxed">
+            An offline-first workout and weight-cut tracker, installable on iPhone. It logs every set to the device first (IndexedDB behind a service worker) and syncs to Postgres through an outbox: last write wins on each row, a Postgres trigger refuses stale updates, and row-level security keeps each user's data apart. Steps, weight and sleep arrive from Apple Health through an iOS Shortcut and an Edge Function. Each lift gets its next target from double progression with rep ranges, holds and deloads. On-device rules turn the data into plain-language weekly reads instead of AI. Covered by 482 unit tests and Playwright end-to-end tests, including logging a session offline and reloading.
+          </p>
+        </div>
+        <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="flex justify-between items-baseline mb-3 gap-4">
+            <h3 class="font-medium">Job Tracker</h3>
+            <span class="text-sm text-zinc-500 shrink-0">Python/Flask/React</span>
+          </div>
+          <p class="text-sm text-zinc-500 leading-relaxed">
+            A daily GitHub Actions job collects new postings from 185 company job boards across six applicant-tracking systems (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee). A rule-based 0–100 score explains every point, and a one-page resume PDF per job only selects and reorders bullets I wrote. The first run exceeded its 20-minute limit because every row was a round trip between a US runner and an EU database, so ingest is now hash-based and batched: a test checks that 1,000 postings take 10 or fewer queries. One Docker service on Render, with Postgres row-level security.
+          </p>
+        </div>
+        <div class="pb-8 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="flex justify-between items-baseline mb-3 gap-4">
+            <h3 class="font-medium">Internals Quest <a href="https://internals-quest.onrender.com" class="text-sm text-zinc-500 underline underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-100 ml-2" target="_blank" rel="noopener">Live</a></h3>
+            <span class="text-sm text-zinc-500 shrink-0">React/TypeScript</span>
+          </div>
+          <p class="text-sm text-zinc-500 leading-relaxed">
+            An installable, offline-first game for backend interview prep across Java, Spring, data structures, databases, system design and AI engineering: 177 levels, 2,525 quiz questions, 27 design drills and 9 interactive simulations, such as HashMap resizing, B+ tree splits and WAL crash recovery. Leitner spaced repetition and a timed interview mode sit on top. Optional Supabase sync uses two strategies for two data shapes: a monotonic upsert for progress (stars only go up) and a version-checked merge with retry for the practice document. Question and lesson data load per track as the content grows.
+          </p>
         </div>
       </div>
     </div>
